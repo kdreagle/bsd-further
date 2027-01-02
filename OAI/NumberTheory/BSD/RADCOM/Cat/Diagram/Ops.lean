@@ -59,10 +59,6 @@ end
 
 variable (f : N.V → C.Arr)
 
-def conj : C.Table N where
-  obj i := (f i).tgt
-  arr e := f (N.tgt e) ⊚ X.arr e ⊚ (f (N.src e)).inv
-
 section
 variable [C.Tensor] (A : C.Ob)
 

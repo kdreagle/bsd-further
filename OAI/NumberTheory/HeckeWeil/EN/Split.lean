@@ -92,12 +92,6 @@ lemma split_swap (x : G (A ×ₑ B)) :
 lemma size_projected_le (x : G (A ×ₑ B)) : size (projected x) ≤ size x := by
   simpa [size, projected] using dist_projected x 0
 
-@[simp] lemma len_projected (x : G (A ×ₑ B)) : len (projected x) = len x := by
-  apply len_eq_of_dist_anchor_le rfl
-  intro t
-  have h := dist_projected x (anch G A t ⊗ₑ anch G B t)
-  rwa [projected.eq_def (_ ⊗ₑ _), split_tensor, tensor_anchor] at h
-
 /-! ## Split projection with tests -/
 
 export ProjLaw (spectator)

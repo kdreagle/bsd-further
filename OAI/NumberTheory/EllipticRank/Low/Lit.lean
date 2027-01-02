@@ -25,12 +25,6 @@ theorem lift {t : ℓ.L.Pin ⊤ a} (ht : t ∈ₕ x.obj.num) :
     ∃ p, p ∈ₕ (ℓ.film X).num ∧ ℓ.light p = t := by
   rw [num]; exact i.n.lift ht
 
-theorem aligned (hp : p ∈ₕ (ℓ.film X).num) (hq : q ∈ₕ (ℓ.film X).num) :
-    x.obj.view _ (i.lands hp) = x.obj.view _ (i.lands hq) ↔
-      (ℓ.film X).view p hp = (ℓ.film X).view q hq := by
-  rw [view_eq,view_eq,light_sub (i.admits hp) (i.admits hq)]
-  exact i.d.react (Zone.sub_mem _ (i.admits hp) (i.admits hq))
-
 theorem existence :
     ∃ e : (ℓ.film X).El b.tune.obs ≃+ x.obj.El ⊤,
       ∀ p hp, e ((ℓ.film X).view p hp) = x.obj.view _ (i.lands hp) := by

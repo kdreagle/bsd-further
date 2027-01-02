@@ -20,7 +20,6 @@ namespace Band
 variable {I J K : Band} {x : ℝ}
 
 lemma mem_carrier : x ∈ I.carrier ↔ I.lo < x ∧ x < I.hi := Iff.rfl
-lemma mem_oc : x ∈ I.oc ↔ I.lo < x ∧ x ≤ I.hi := Iff.rfl
 
 lemma hi_mem_oc (I : Band) : I.hi ∈ I.oc := ⟨I.lo_lt_hi, le_rfl⟩
 
@@ -90,20 +89,11 @@ end
 @[simp] lemma translate_le_translate_iff (t : ℝ) :
     I.translate t ≤ J.translate t ↔ I ≤ J := by simp [le_def]
 
-@[simp] lemma disj_translate_translate_iff (t : ℝ) :
-    (I.translate t).Disj (J.translate t) ↔ I.Disj J := by simp [Disj]
-
 @[gcongr] lemma translate_le_translate (h : I ≤ J) (t : ℝ) :
     I.translate t ≤ J.translate t := (translate_le_translate_iff t).mpr h
 
-lemma Disj.translate (h : I.Disj J) (t : ℝ) :
-    (I.translate t).Disj (J.translate t) := (disj_translate_translate_iff t).mpr h
-
 @[simp] lemma translate_neg_translate (I : Band) (t : ℝ) :
     (I.translate t).translate (-t) = I := by simp [translate_translate]
-
-@[simp] lemma add_mem_translate_oc (t : ℝ) :
-    x+t ∈ (I.translate t).oc ↔ x ∈ I.oc := by simp [mem_oc]
 
 @[gcongr] lemma ell_le_ell (h : I ≤ J) : I.ell ≤ J.ell := sub_le_sub h.2 h.1
 

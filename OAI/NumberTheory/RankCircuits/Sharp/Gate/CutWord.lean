@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.RankCircuits.Sharp.Gate.Selector
@@ -95,10 +96,6 @@ variable {w : Watch K Ω} {u v : Cuts} {x y z : Ω → K}
 lemma Reads.chain (h : w.Reads u x y) (g : w.Reads v y z) :
     w.Reads (.thenDo u v) x z :=
   fun p => (g p).trans (congrArg (v.act _) (h p))
-
-lemma Reads.mark (h : w.Reads u x y) {i} (hu : u.Over i) (hi : l.axis ≠ i) {a}
-    (hx : w.Slope l a x) : w.Slope l a y := by
-  intro p; rw [h p]; exact hu.mark hi (hx p)
 
 end Watch
 

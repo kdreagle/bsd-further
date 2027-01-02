@@ -159,8 +159,6 @@ lemma bin_change_le {ι : Type*} [Fintype ι] [Nonempty ι]
 
 variable {N : ℕ}
 
-lemma dig_kill (y : Dig N) : N • y = 0 := by ext; simp [nsmul_eq_mul]
-
 lemma torMk_injective [NeZero N] : Function.Injective (torMk (N := N)) :=
   Subtype.val_injective.comp (TorusGrid.coords (Fin 2) N).injective
 

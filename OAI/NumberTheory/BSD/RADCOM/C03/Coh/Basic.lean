@@ -99,14 +99,8 @@ theorem eta (h : W.Tor A) : W.η.ob A = 0 := W.tor_iff_zero.mp h
 theorem of_mono (h : W.Tor B) (hf : f :ₒ A ⟶ B) (m : f.Mono) : W.Tor A :=
   le_antisymm ((W.r_mono hf m).trans_eq h.r_eq) (W.r_nonneg _)
 
-theorem of_epi (h : W.Tor A) (hf : f :ₒ A ⟶ B) (e : f.Epi) : W.Tor B :=
-  le_antisymm ((W.r_epi hf e).trans_eq h.r_eq) (W.r_nonneg _)
-
 @[wt] theorem sub (h : W.Tor A) (U) : W.Tor (A.sub U) :=
   h.of_mono (A.incl_on U) (A.mono_incl U)
-
-@[wt] theorem quot (h : W.Tor A) (U) : W.Tor (A.quot U) :=
-  h.of_epi (A.proj_on U) (A.epi_proj U)
 
 @[wt] theorem plus (h : W.Tor A) (k : W.Tor B) : W.Tor (A ⊞ B) :=
   W.tor_plus.mpr ⟨h,k⟩

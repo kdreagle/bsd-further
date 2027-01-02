@@ -47,12 +47,6 @@ theorem avg_sub (f g : D.α → ℝ) : D.avg (fun a => f a - g a) = D.avg f - D.
 theorem avg_const_mul (c : ℝ) (f : D.α → ℝ) : D.avg (fun a => c * f a) = c * D.avg f := by
   simp [avg, Finset.mul_sum, mul_left_comm]
 
-theorem avg_mul_const (f : D.α → ℝ) (c : ℝ) : D.avg (fun a => f a * c) = D.avg f * c := by
-  simpa only [mul_comm c] using D.avg_const_mul c f
-
-theorem avg_div (f : D.α → ℝ) (c : ℝ) : D.avg (fun a => f a / c) = D.avg f / c := by
-  simp only [div_eq_mul_inv, avg_mul_const]
-
 theorem avg_sum {ι : Type*} (s : Finset ι) (f : ι → D.α → ℝ)
     : D.avg (fun a => ∑ i ∈ s, f i a) = ∑ i ∈ s, D.avg (f i) := by
   simp only [avg, Finset.mul_sum]

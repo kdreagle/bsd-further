@@ -21,10 +21,6 @@ namespace OAI.NumberTheory.RankCircuits.XL.Auto
 
 open Filter
 
-lemma GL2.exists_lower_isUnit_c_zmod {M : ℕ} [NeZero M] (g : GL2 (ZMod M)) :
-    ∃ w : ZMod M, IsUnit (GL2.lower w * g).c :=
-  g.exists_lower_isUnit_c_of_stable GL2.stable_of_finite
-
 /-- Both lower parameters reduce to one. The two upper parameters then
 vanish by comparing the diagonal entries modulo N. -/
 lemma relative_factor_one {N M : ℕ} [NeZero M] (h : N ∣ M)
@@ -53,14 +49,6 @@ lemma relative_factor_one {N M : ℕ} [NeZero M] (h : N ∣ M)
   refine ⟨w, x, y, z, hw₁, ?_, hy, ?_, eq⟩
   · simpa [hy] using congrArg GL2.a reduced.symm
   · simpa [hy] using congrArg GL2.d reduced.symm
-
-lemma relative_factor {N M : ℕ} [NeZero M] (h : N ∣ M)
-    (γ : SG) (hγ : sg (ZMod N) γ = 1) :
-    ∃ w x y z : ℤ, (w : ZMod N) = y ∧ (x : ZMod N) = 0 ∧ (z : ZMod N) = 0 ∧
-      GL2.lower (w : ZMod M) * sg (ZMod M) γ =
-        GL2.upper (x : ZMod M) * GL2.lower (y : ZMod M) * GL2.upper (z : ZMod M) := by
-  obtain ⟨w, x, y, z, hw, hx, hy, hz, eq⟩ := relative_factor_one h γ hγ
-  exact ⟨w, x, y, z, hw.trans hy.symm, hx, hz, eq⟩
 
 /-- A natural exponent suffices even for a negative multiple of N. -/
 private lemma nat_multiple_mod {N M : ℕ} [NeZero M] (t : ℤ) (ht : (t : ZMod N) = 0) :

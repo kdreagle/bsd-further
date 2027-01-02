@@ -161,14 +161,6 @@ theorem right_adj (t : PinSplit P R Q) : Q.mat * (QMat.select t.right.pin).adj =
 theorem cov (t : PinSplit P R Q) : Q.mat.cov = P.mat.cov + R.mat.cov := by
   rw [t.pin.cov_decomp Q.mat, t.left_adj, t.right_adj]
 
-@[simp]
-theorem mat_left (t : PinSplit P R Q) (i j) : Q.mat i (t.left.pin j) = P.mat i j := by
-  rw [← QMat.mul_adj_select_apply, t.left_adj]
-
-@[simp]
-theorem mat_right (t : PinSplit P R Q) (i j) : Q.mat i (t.right.pin j) = R.mat i j :=
-  t.flip.mat_left i j
-
 variable (t : PinSplit P R Q)
 variable
   {Q' : Pins J} (u : PinEmb P Q') (v : PinEmb R Q') (ha : u.anc = v.anc) (hp : Sep u.pin v.pin)

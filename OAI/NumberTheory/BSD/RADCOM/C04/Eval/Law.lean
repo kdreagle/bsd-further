@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C03.Loc.Places
 public import OAI.NumberTheory.BSD.RADCOM.C04.Eval.Density
@@ -221,17 +222,6 @@ theorem map_restrict : (prob w).map (restrict p) = prob v := by
   change (prob w).map (pull p ∘ Subtype.val) = _
   rw [← Measure.map_map (continuous_pull p).measurable measurable_subtype_coe,
     map_prob, map_prob, map_pull]
-
-theorem surjective_restrict : Function.Surjective (restrict p) := by
-  have := compact w
-  have op := (isCompact_range (continuous_restrict p)).isClosed.isOpen_compl
-  intro x
-  change x ∈ Set.range (restrict p)
-  by_contra hx
-  have pos := op.measure_pos (prob v) ⟨x,hx⟩
-  rw [← map_restrict p, Measure.map_apply (continuous_restrict p).measurable op.measurableSet,
-    Set.preimage_compl, Set.preimage_range, Set.compl_univ, measure_empty] at pos
-  exact lt_irrefl _ pos
 
 end Space
 end OAI.NumberTheory.BSD.RADCOM.Coh.Place.Evaluation

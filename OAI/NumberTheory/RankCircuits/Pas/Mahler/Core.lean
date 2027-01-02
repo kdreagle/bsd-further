@@ -220,13 +220,6 @@ lemma isMahler_iff_torsion_diff {p : ℕ} (hp : p.Prime)
   rw [isMahler_succ_iff, IsMahler, ← coe_fwdDiffₗ_pow]
   exact OrbitDifference.norm_ker_iff (fwdDiffₗ ℤ A 1) hp hz e
 
-lemma isMahler_periodic_one {p : ℕ} (hp : p.Prime)
-    (h : ∀ x, f (x+p) = f x) (ht : p • f = 0) : IsMahler p f := by
-  have hiff := isMahler_iff_torsion_diff hp h 1
-  rw [mul_one, Nat.sub_add_cancel hp.pos, pow_one] at hiff
-  apply hiff.mpr
-  rw [← fwdDiff_const_smul, ht, diff_zero]
-
 lemma isMahler_periodic {p e : ℕ} (hp : p.Prime)
     (h : ∀ x, f (x+p) = f x) (ht : p^e • f = 0) : IsMahler (p*e) f := by
   cases e with

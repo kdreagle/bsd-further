@@ -29,18 +29,6 @@ def qmap : ℂ → ℂ := Function.Periodic.qParam 1
 lemma qmap_apply (z : ℂ) : qmap z = exp (ω * z) := by
   simp [qmap, Function.Periodic.qParam]
 
-lemma norm_qmap_lt (z : ℍ) : ‖qmap z‖ < 1 :=
-  Function.Periodic.norm_qParam_lt_one one_pos z.im_pos
-
-lemma hasDerivAt_qmap (z : ℂ) : HasDerivAt qmap (ω * qmap z) z := by
-  rw [funext qmap_apply]
-  simpa [mul_comm (ω)] using ((hasDerivAt_id' z).const_mul (ω)).cexp
-
-/-- A function expressed via an analytic disk function. -/
-structure InQ (f : ℍ → ℂ) (g : ℂ → ℂ) : Prop where
-  an {q : ℂ} : ‖q‖ < 1 → AnalyticAt ℂ g q
-  eq (z : ℍ) : f z = g (qmap z)
-
 lemma sum_E2 (z : ℍ) :
     HasSum (fun n => (eisCoeff 1 (-24) n : ℂ) * qmap z ^ n) (E2 z) := by
   simpa [qmap_apply, eisCoeff] using hasSum_qExpansion_E2 z

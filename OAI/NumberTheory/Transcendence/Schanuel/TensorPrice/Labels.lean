@@ -105,9 +105,6 @@ lemma d_width (g : I → S) (i j : I) : p.d (g i) (g j) ≤ p.width g := by
   dsimp only
   split <;> exact Set.mem_range_self _
 
-lemma d_symm (a b) : p.d a b = p.d b a := by
-  rw [d,d,Raw.edge_symm]
-
 /-- Width is the price per bit. -/
 lemma label [Nonempty X] (g : I → S) :
     p (Raw.label K g X).obj = p.width g * bits X := by

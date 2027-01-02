@@ -41,11 +41,6 @@ variable {p q : ℓ.Ray a}
 theorem shines (hp : p ∈ₕ (ℓ.ambient a).num) :
     ℓ.light p = ℓ.pad a ((ℓ.ambient a).view p hp) := dite_eq_left hp
 
-theorem light_sub (hp : p ∈ₕ (ℓ.ambient a).num) (hq : q ∈ₕ (ℓ.ambient a).num) :
-    ℓ.light p - ℓ.light q = ℓ.light (p-q) := by
-  rw [shines hp,shines hq,shines (Zone.sub_mem _ hp hq)]
-  exact (Hom.apply_sub _ _ _).symm
-
 theorem light_add (hp : p ∈ₕ (ℓ.ambient a).num) (hq : q ∈ₕ (ℓ.ambient a).num) :
     ℓ.light p + ℓ.light q = ℓ.light (p+q) := by
   rw [shines hp,shines hq,shines (Zone.add_mem _ hp hq)]

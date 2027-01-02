@@ -95,10 +95,6 @@ lemma LL.of_concave {L : Label → ℝ} (zero : L (fun _ => 0) = 0)
   simp only [← neg_add, neg p, neg q, neg (p.add q), neg_le_neg_iff] at rev
   exact le_antisymm rev (super p q)
 
-lemma LL.linear {L : Label → ℝ} (h : LL L) (p : PL f) (q : PL g) (a b : ℝ) :
-    L (fun z => a * f z + b * g z) = a * L f + b * L g := by
-  rw [h.add (p.scale a) (q.scale b), h.scale p, h.scale q]
-
 /-- A velocity plane through the chosen origin. -/
 structure Plane (P : Type*) [Lattice P] [Zero P] [Kit P] where
   base : Phase → P

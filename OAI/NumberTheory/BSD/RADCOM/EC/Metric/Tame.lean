@@ -35,10 +35,6 @@ def weight : ℝ := Real.exp (g _ v x)
 
 theorem pos : 0 < g.weight v x := Real.exp_pos _
 
-@[ext]
-theorem ext {g h : Gauge X} (hw : ∀ ⦃r⦄ (v : Abs r) x, g.weight v x = h.weight v x) : g = h :=
-  funext fun _ => funext fun _ => funext fun _ => Real.exp_injective (hw _ _)
-
 @[simp]
 theorem weight_zero : (0 : Gauge X).weight v x = 1 := Real.exp_zero
 
@@ -47,9 +43,6 @@ theorem weight_add : (g + h).weight v x = g.weight v x * h.weight v x := Real.ex
 
 @[simp]
 theorem weight_neg : (-g).weight v x = (g.weight v x)⁻¹ := Real.exp_neg _
-
-@[simp]
-theorem weight_sub : (g - h).weight v x = g.weight v x / h.weight v x := Real.exp_sub ..
 
 @[simp]
 theorem weight_nsmul (n : ℕ) : (n • g).weight v x = g.weight v x ^ n := by

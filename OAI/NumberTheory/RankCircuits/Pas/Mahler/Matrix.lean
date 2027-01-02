@@ -130,8 +130,4 @@ lemma isMahler_shiftM (m : ℕ) : IsMahler m (shiftM m) := by
   intro i j
   exact ((isMahler_cardPoly j).shift i).congr (fun t => by rw [shiftM_apply, add_comm])
 
-lemma IsMahler.icast {f : ℤ → Matrix ι κ ℤ} (h : IsMahler m f) (R : Type*) [Ring R] :
-    IsMahler m (fun x => icast R (f x)) :=
-  h.post _ (fun _ _ => by ext; simp [icast_apply])
-
 end OAI.NumberTheory.RankCircuits.Pas

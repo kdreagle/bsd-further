@@ -271,7 +271,6 @@ theorem enter_on (X : C.Ob) (r : ℝ) : X.enter r :ₒ X ⟶ X.tag r :=
   (enter_on ..).tgt
 
 @[simp] theorem iso_enter (X : C.Ob) (r : ℝ) : (X.enter r).Iso := Tag.enter_iso ..
-@[simp] theorem epi_enter (X : C.Ob) (r : ℝ) : (X.enter r).Epi := (iso_enter ..).epi
 
 theorem tag_apart (X Y : C.Ob) {r s : ℝ} (h : r ≠ s) :
     (X.tag r).Apart (Y.tag s) := Tag.apart X Y h

@@ -261,11 +261,6 @@ lemma D_shift₂ (x y : P) (a b : ℝ) :
   apply eq_of_D
   simp [D_shift]
 
-lemma shift_add (x : P) (a b : ℝ) : shift (shift x a) b = shift x (a+b) := by
-  apply eq_of_D
-  rw [D_shift₂, D_shift, D_self, tr_shift]
-  exact le_of_eq (by ring)
-
 lemma tr_sq_le (x y : P) : (tr x - tr y)^2 ≤ D x y := by
   have h := D_nn (shift x (tr y - tr x)) y
   rw [D_shift] at h

@@ -17,9 +17,6 @@ open Multiplicative
 def Spot.ballA (v : Spot K r) : Subgroup (Multiplicative v.F) :=
   if r = none then ⊥ else AddSubgroup.toSubgroup v.int.toAddSubgroup
 
-def B.ballA (K : Type) [Field K] [NumberField K] (r : Row) : Subgroup (Multiplicative (B K r)) :=
-  if r = none then ⊥ else AddSubgroup.toSubgroup (int K r).toAddSubgroup
-
 abbrev Place.ballA (v : Place K) := v.spot.ballA
 
 /- Local helpers for less expensive defeq in kernel replay. -/

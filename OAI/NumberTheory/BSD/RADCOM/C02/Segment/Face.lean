@@ -222,14 +222,6 @@ lemma mono : Monotone f := by
   intro x y h
   rw [← inf_eq_left, ← hf.inf, inf_eq_left.mpr h]
 
-lemma cap {x} {a b} (h : InCap a b x) : InCap a b (f x) :=
-  ⟨(hf.anchor_eq a) ▸ hf.mono h.1, (hf.anchor_eq b) ▸ hf.mono h.2⟩
-
-lemma capped {x} (h : Capped x) : Capped (f x) := by
-  unfold Capped at *
-  obtain ⟨a, b, h⟩ := h
-  exact ⟨a, b, hf.cap h⟩
-
 lemma zero : f 0 = 0 := by simpa using hf.anchor_eq 0
 
 lemma len_eq (x) : len (f x) = len x := by

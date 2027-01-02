@@ -35,10 +35,6 @@ instance hyperLaw : Law ℝˢ where
     (|x| = 0 ∨ x ≠ 0) ∧ (x = 0 ∨ 0 < |x|) ∧ hlog |x| = hlog x :=
   by standardize; exact Rules.abs x
 
-@[lcash_rule] theorem sqrt (x : ℝˢ) :
-    (hsqrt x) = (hsqrt x) ∧ (hlog (hsqrt x) = hlog x / 2 ∨ x < 0) :=
-  by standardize; exact Rules.sqrt x
-
 @[lcash_rule lhs] theorem hnpow (x : ℝˢ) (n : ℕˢ) :
     (x ^ n = 1 ∨ (n : ℝˢ) ≠ 0) ∧
     (x ^ n = 0 ∨ x ≠ 0 ∨ (n : ℝˢ) = 0) ∧

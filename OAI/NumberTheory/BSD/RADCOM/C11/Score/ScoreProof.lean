@@ -144,7 +144,6 @@ public lemma shifted (h : L.Scored D s) (hd : D.Law)
 
 public section
 alias full := full'
-alias deg_full := deg_full'
 alias H := H'
 alias slope := slope'
 alias lo := lo'

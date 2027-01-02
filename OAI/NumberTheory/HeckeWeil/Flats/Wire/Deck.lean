@@ -100,9 +100,6 @@ lemma trans (h : Makes M S T k) (g : Makes M T U l) : Makes M S U (k + l) :=
   h.bind (g.weaken Set.subset_union_right)
 
 -- After a circuit finishes, selecting outputs or retaining inputs costs no gates.
-lemma output (h : Makes M S T k) (hUT : U ⊆ T.free) : Makes M S U k :=
-  h.trans (.free (k := 0) hUT)
-
 lemma restrict (h : Makes M S T k) (hUT : U ⊆ T) : Makes M S U k :=
   h.trans (.sub (k := 0) hUT)
 

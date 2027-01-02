@@ -80,8 +80,6 @@ include h
 
 theorem dual : FanStable (L := Lᵒᵈ) hi ⊤ a P z := h
 
-theorem le : z ≤ hi := h.dual.mem.1
-
 end DFanStable
 
 namespace CompatibleDFans

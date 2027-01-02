@@ -163,19 +163,6 @@ lemma stable_of_local (a b : R) (hab : IsCoprime a b) :
   refine ⟨1, ?_⟩
   simpa [ha] using IsLocalRing.isUnit_or_isUnit_of_isUnit_add sum
 
-lemma units_or :
-    (IsUnit g.a ∧ IsUnit g.d) ∨ (IsUnit g.b ∧ IsUnit g.c) := by
-  have u := g.unit
-  rw [sub_eq_add_neg] at u
-  simpa using IsLocalRing.isUnit_or_isUnit_of_isUnit_add u
-
-lemma isUnit_a_or_c : IsUnit g.a ∨ IsUnit g.c :=
-  g.units_or.imp And.left And.right
-
-lemma exists_lower_isUnit_c :
-    ∃ x : R, IsUnit (lower x * g).c :=
-  g.exists_lower_isUnit_c_of_stable stable_of_local
-
 lemma factor_SL (h : det g = 1) :
     ∃ w x y z, g = lower w * (upper x * lower y * upper z) := by
   obtain ⟨w, x, y, z, _, _, eq⟩ := stable_iff_factor.mp stable_of_local g h

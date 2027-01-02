@@ -66,10 +66,6 @@ theorem rowsOn_eq_self : A.rowsOn s = A ↔ ∀ ⦃i j⦄, A i j ≠ 0 → i ∈
 @[simp]
 theorem rowsOn_eq_self_coe (t : Finset ι) : A.rowsOn ↑t = A ↔ A.Rows t := rowsOn_eq_self ..
 
-@[simp]
-theorem rows_rowsOn_coe (t : Finset ι) : (A.rowsOn ↑t).Rows t :=
-  (rowsOn_eq_self_coe ..).mp (rowsOn_idem ..)
-
 variable {A}
 
 theorem Rows.rowsOn {a} (h : A.Rows a) : (A.rowsOn s).Rows a := fun _ _ p =>

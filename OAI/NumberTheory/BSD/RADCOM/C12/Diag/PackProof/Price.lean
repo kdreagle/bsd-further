@@ -169,22 +169,11 @@ public theorem Price.wit_pair
 
 variable [D.Here]
 
-public theorem Wit.box (hx : P.Wit x) (hy : Q.Wit y) : (P + Q).Wit (P.base.box Q.base x y) :=
-  (price_box hx.price hy.price).wit (hx.reg.deg_box hy.reg).le
-
 public theorem Wit.mul (hx : P.Wit x) (hy : Q.Wit y) : (P * Q).Wit (x * y) :=
   (price_mul hx.price hy.price).wit ((hx.reg.deg_mul hy.reg).trans (add_comm _ _)).le
 
 public theorem Wit.shift [Shifted L] (hx : P.Wit x) (u) : (P.shift u).Wit x := by
   simpa only [base_line_pf, Ob.full_one, one_mul, Pack.shift] using Wit.mul (line F L u).wit_full hx
-
-public theorem Wit.box_iff (hx : x ≤ P.base.full) (hy : y ≤ Q.base.full) :
-    ((P + Q).Wit (P.base.box Q.base x y) ↔ P.Wit x ∧ Q.Wit y) := by
-  refine ⟨fun h => ?_, fun ⟨a, b⟩ => Wit.box a b⟩
-  obtain ⟨_, _, a, b, h'⟩ := price_project h.price
-  rw [Ob.map_fst_box, inf_eq_left.mpr hx] at a
-  rw [Ob.comap_inr_box, inf_eq_left.mpr hy] at b
-  exact a.wit_pair b ((a.reg.deg_box b.reg).ge.trans h')
 
 public theorem Wit.shift_iff [Shifted L] {u x} : (P.shift u).Wit x ↔ P.Wit x := by
   refine ⟨fun h => ?_, fun h => Wit.shift h u⟩

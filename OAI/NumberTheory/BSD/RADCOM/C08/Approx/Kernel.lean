@@ -40,21 +40,6 @@ theorem variance_of_large {κ t : ℝ} (large : 1 ≤ κ ^ 2 * t) (c : ℝ) :
     c * (1 - c) ≤ 4 * κ ^ 2 * t := by
   linarith only [sq_nonneg (c - 1 / 2), large]
 
-/--
-Deterministic cap propagation for a Bernoulli recursion on two disjoint
-sets of row constraints.
--/
-theorem propagate
-    {t : ℕ} (m : Finset (Fin t) → Finset (Fin t) → ℝ)
-    {c b u κ : ℝ}
-    (ht : 0 < (t : ℝ)) (hc : 0 ≤ c) (hc' : c ≤ 1) (hb : b = (t : ℝ) * c) (hu : 0 ≤ u) (hκ : 0 < κ)
-    (large : 1 ≤ κ ^ 2 * t) (base : ∀ s, m ∅ s ≤ max (b - s.card) 0 * u)
-    (step : ∀ k i,
-      i ∉ k
-        → ∀ s, Disjoint (insert i k) s → m (insert i k) s ≤ (1 - c) * m k s + c * m k (insert i s))
-    : m Finset.univ ∅ ≤ κ * (t * u) := by
-  exact propagate_of_variance m ht hc hc' hb hu hκ.le (variance_of_large large c) base step
-
 variable {R : Type*} [Ring R] [Lab R] {t b h : ℕ}
 
 /-- Cost of the remaining exact checks filling MDS cells. -/

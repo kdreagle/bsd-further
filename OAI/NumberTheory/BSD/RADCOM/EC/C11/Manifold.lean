@@ -43,14 +43,6 @@ lemma axes_ext {x y : X ⟶ mp I} (h : ∀ i, x ≫ axis i = y ≫ axis i) : x =
   Hom.ext _ _ fun z => funext fun i => congrArg (fun g => Hom.app g z) (h i)
 
 @[simp] lemma rename_id : rename (id : I → I) = 𝟙 _ := rfl
-lemma rename_comp (f : I → J) (g : J → K) :
-    rename (g ∘ f) = rename g ≫ rename f := rfl
-
-def renameIso (e : I ≃ J) : mp J ≅ mp I where
-  hom := rename e
-  inv := rename e.symm
-  hom_inv_id := by rw [← rename_comp, Equiv.self_comp_symm, rename_id]
-  inv_hom_id := by rw [← rename_comp, Equiv.symm_comp_self, rename_id]
 
 lemma additive_axis (i : I) : (axis i).Additive := Hom.Additive.proj
 lemma additive_axes [Space.Group X] {x : I → (X ⟶ M)} (h : ∀ i, (x i).Additive) :

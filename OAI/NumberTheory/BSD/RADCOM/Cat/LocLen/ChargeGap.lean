@@ -20,8 +20,6 @@ theorem gap_of_le (l : U ≤ V) : q.gap U V = 0 := q.loc.gap_of_le l
 
 theorem gap_of_ge (l : V ≤ U) : q.gap U V = q U - q V := q.loc.gap_of_ge l
 
-theorem gap_self (U) : q.gap U U = 0 := q.loc.gap_self _
-
 theorem gap_bot (U) : q.gap U ⊥ = q U := q.loc.gap_bot _
 
 theorem d1_of_le (l : U ≤ V) : q.d1 U V = q V - q U := q.loc.d1_of_le l

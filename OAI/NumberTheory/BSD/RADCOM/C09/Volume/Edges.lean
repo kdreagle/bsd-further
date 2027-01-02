@@ -99,15 +99,6 @@ instance : AddCommMonoid (Edges ι M) :=
 
 @[simp] lemma add_apply (E F : Edges ι M) (i j : ι) : (E + F) i j = E i j + F i j := rfl
 
-/-- Read one entry. -/
-def eval (i j : ι) : Edges ι M →+ M where
-  toFun E := E i j
-  map_zero' := rfl
-  map_add' _ _ := rfl
-
-@[simp] lemma sum_apply {τ : Type*} (s : Finset τ) (E : τ → Edges ι M) (i j : ι) :
-    (∑ t ∈ s, E t) i j = ∑ t ∈ s, E t i j := map_sum (eval i j) E s
-
 /-- Change vertices. -/
 def submatrix (E : Edges ι M) (f : κ → ι) : Edges κ M where
   toFun i j := E (f i) (f j)
@@ -208,9 +199,6 @@ def single (i j : ι) (x : M) : Edges ι M where
       0
   diag a := by split_ifs <;> grind
   flip a b := by split_ifs <;> grind [star_zero, star_star]
-
-@[simp] lemma single_diag (i : ι) (x : M) : single i i x = 0 := by
-  ext; simp [single]
 
 lemma single_apply (i j : ι) (x : M) (a b : ι) :
     single i j x a b = if i = j then 0 else if a = i ∧ b = j then x

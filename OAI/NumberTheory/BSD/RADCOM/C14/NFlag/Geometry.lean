@@ -200,11 +200,6 @@ theorem Simple.rec_cut_add (hx : x.Simple) (h : x.host = y.host) (t : ℝ)
   flag_at x.host at hx term ⊢
   exact hx.rec_cut_cadd _ _ (fun U : NC x.host => P U.val) term (fun _ _ => sup _ _)
 
-theorem Simple.cut_add_le (hx : x.Simple) (h : x.host = y.host)
-    (hu : ∀ a, x.cut a ⊓ y.cut (b-a) ≤ U) :
-    (x+y).cut b ≤ U :=
-  hx.rec_cut_add h b (· ≤ U) hu (fun _ _ => sup_le)
-
 theorem cut_add_le (h : x.host = y.host) (bc : b < c)
     (hu : ∀ a, x.cut a ⊓ y.cut (b-a) ≤ U) :
     (x+y).cut c ≤ U := by

@@ -31,9 +31,6 @@ variable {ε δ : ℝ}
 lemma Near.mono (h : R.Near l ε a x) (e : ε ≤ δ) : R.Near l δ a x :=
   ⟨h.lo.lower (by cash), h.hi.lower (by cash)⟩
 
-lemma Near.flip (h : R.Near l ε a x) : R.Near (-l) ε (-a) x :=
-  ⟨h.hi.lower (by cash),by rw [neg_neg]; exact h.lo.lower (by cash)⟩
-
 end Stage
 
 /-- Uniform slope bins. -/
@@ -88,11 +85,6 @@ lemma bound (i : m.I) : |m.label i| ≤ 3*m.rad := by
   cash [m.edges.2.2,m.pos] unfold [tick,label]
 
 lemma order (i : m.I) : m.label i ≤ m.right i := by cash [m.pos] unfold [right]
-
-lemma near {R : Stage K} {x y : R.A} {l : Line} {i : m.I}
-    (h : R.Matches (R.box l (m.label i) (m.right i)) x y) :
-    R.Near l m.step (m.label i) y :=
-  ⟨(h.low (m.order i)).lower (by cash [m.pos]),h.upper (m.order i)⟩
 
 end Mesh
 

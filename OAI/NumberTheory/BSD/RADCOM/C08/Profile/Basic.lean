@@ -14,12 +14,6 @@ variable {G : QGroup}
 variable {ι : Type*} (P Q : Profile G)
 variable {S : Set (Z G)} {a b : ℝ} {z : Z G}
 
-/-! ### Algebra -/
-
-@[simp] lemma sum_apply (s : Finset ι) (f : ι → Profile G) (x : Z G) :
-    (∑ i ∈ s, f i) x = ∑ i ∈ s, f i x :=
-  map_sum (⟨⟨fun P => P x, rfl⟩, fun _ _ => rfl⟩ : Profile G →+ ℝ) f s
-
 /-! ### Support and height -/
 
 lemma measurableSet_support : MeasurableSet P.support :=

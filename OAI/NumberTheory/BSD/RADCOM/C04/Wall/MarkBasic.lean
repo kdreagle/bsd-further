@@ -70,12 +70,5 @@ theorem Intertwine.symm (h : m.Intertwine D P m' f) (pc : D.MarkClosed P)
   have b := iso.on (pc.valid hA hH)
   exact WallRep.inv_square (iso.iso hA) (iso.iso (pc.valid hA hH)) (h hA hH hs) (by wt) (by wt)
 
-theorem Agree.typed (h : m.Agree D P m') (pc : D.MarkClosed P)
-    (a : W.Agree D W') (t : W.MarkTyped D P m) :
-    W'.MarkTyped D P m' where
-  on hA hH hs := by
-    rw [← h hA hH hs, ← a.X hA, ← a.X (pc.valid hA hH)]
-    exact t.on hA hH hs
-
 end MarkMap
 end OAI.NumberTheory.BSD.RADCOM

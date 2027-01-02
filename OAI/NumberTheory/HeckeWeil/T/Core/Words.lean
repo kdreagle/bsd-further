@@ -26,21 +26,6 @@ lemma nsmul_eq_scaleBot {n : ℕ} (h : 0 < n) (x : WithBot ℝ) :
   | bot => exact nsmul_bot h
   | coe x => rw [OAI.NumberTheory.ExtendedRiemannHypothesis.scaleBot_coe, ← WithBot.coe_nsmul, nsmul_eq_mul]
 
-lemma le_of_dilute {x y : WithBot ℝ}
-    (h : ∀ ε : ℝ, 0 < ε → ∃ n : ℕ, 0 < n ∧ n • x ≤ n • y + ↑((n : ℝ) * ε)) :
-    x ≤ y := by
-  have h' (ε : ℝ) (he : 0 < ε) : x ≤ y + ↑ε := by
-    obtain ⟨n, hn, hxy⟩ := h ε he
-    rwa [nsmul_eq_scaleBot hn, nsmul_eq_scaleBot hn, ← OAI.NumberTheory.ExtendedRiemannHypothesis.scaleBot_coe,
-      ← OAI.NumberTheory.ExtendedRiemannHypothesis.scaleBot_add, OAI.NumberTheory.ExtendedRiemannHypothesis.scaleBot_le_scaleBot (by positivity)] at hxy
-  cases y with
-  | bot => simpa using h' 1 one_pos
-  | coe y =>
-    cases x with
-    | bot => exact bot_le
-    | coe x => exact WithBot.coe_le_coe.mpr (le_of_forall_pos_le_add
-        (fun ε he => WithBot.coe_le_coe.mp (h' ε he)))
-
 /-- Formal letter counts. -/
 abbrev Counts (I : Type) (n : ℕ) := I → Fin (n + 1)
 
@@ -54,13 +39,6 @@ lemma slowCounts (I : Type) [Finite I] (c : ℝ) {ε : ℝ} (he : 0 < ε) :
   rw [bits, Real.logb, div_le_iff₀ hp] at hn
   refine (mul_le_mul_of_nonneg_left hn (show 0 ≤ |c| + 1 by positivity)).trans ?_
   apply le_of_eq; field_simp
-
-lemma le_of_counts (I : Type) [Finite I] (c : ℝ) {x y : WithBot ℝ}
-    (h : ∀ n : ℕ, n • x ≤ n • y + ↑(c * Real.log (Nat.card (Counts I n)))) :
-    x ≤ y := by
-  refine le_of_dilute fun ε he => ?_
-  obtain ⟨n, hn, hle⟩ := ((eventually_gt_atTop 0).and (slowCounts I c he)).exists
-  exact ⟨n, hn, (h n).trans (add_le_add le_rfl (WithBot.coe_le_coe.mpr hle))⟩
 
 variable {I : Type} {n : ℕ}
 variable {K X : Type} [Field K]

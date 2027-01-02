@@ -18,12 +18,6 @@ lemma fg (h : Noeth R M) : FG R M := h.small h.over le_rfl
 lemma sub (h : Noeth R M) (n : Over R N) (le : N ≤ M) : Noeth R N :=
   ⟨n, fun _ o w => h.small o (w.trans le)⟩
 
-lemma directed (h : Noeth R M) (r : Box R) {ι : Sort*} [Nonempty ι] {f : ι → Span F}
-    (d : Directed (· ≤ ·) f) (o : ∀ i, Over R (f i)) (le : ∀ i, f i ≤ M) :
-    ∃ i, ∀ j, f j ≤ f i := by
-  obtain ⟨i,g⟩ := (h.small (Over.iSup o) (iSup_le le)).compact r d o le_rfl
-  exact ⟨i, iSup_le_iff.mp g⟩
-
 /-- A nonempty family of submodules of a Noetherian module has a maximal member. -/
 lemma maximal (h : Noeth R M) (r : Box R) {p : Span F → Prop}
     (sub : ∀ ⦃N⦄, p N → Over R N ∧ N ≤ M) (ne : ∃ N, p N) :
@@ -40,21 +34,9 @@ lemma maximal (h : Noeth R M) (r : Box R) {p : Span F → Prop}
   by_contra n
   exact max _ (Set.mem_range_self ⟨L,l⟩) (lt_of_le_not_ge ((reflect N ⟨L,l⟩).mpr le) n)
 
-lemma zero (R : Span F) : Noeth R 0 :=
-  ⟨by silk, fun _ _ le => by rw [le_bot_iff.mp le]; exact FG.zero R⟩
-
 lemma enlarge (h : Noeth R M) (r : Box R) (s : Box S) (le : R ≤ S)
     (e : Over S M) : Noeth S M :=
   ⟨e, fun _ o v => (h.small (by silk) v).enlarge r s le o⟩
-
-lemma mul_atom (h : Noeth R M) (x : F) : Noeth R (M * ⌜x⌝) := by
-  by_cases nx : x = 0
-  · rw [nx,atom_zero,mul_zero]
-    exact zero R
-  refine ⟨by silk, fun N _ _ => ?_⟩
-  have g : FG R (N * ⌜x⁻¹⌝) := h.small (by silk) (by silk)
-  rw [show N = N * ⌜x⁻¹⌝ * ⌜x⌝ by silk]
-  exact g.mul_atom x
 
 lemma den {s : Set F} (h : Noeth R M) (d : Denom R s) :
     Noeth (den R s) (den M s) := by

@@ -109,15 +109,6 @@ theorem over_postObj (e : f.Epi) : Over s (s.postObj f) s.host.id f :=
     by rwₒ [p_postObj, Arr.comp_id]⟩
 
 end obj
-section mid
-variable (a : f.tgt = s.mid)
-include a
-
-@[wt] theorem preMid (i : f.Iso) : (s.preMid f).Valid :=
-  ⟨by rw [i_preMid]; wt, by rw [p_preMid]; wt,
-    h.mono.comp i.mono (by wt), h.epi.comp i.epi (by wt)⟩
-
-end mid
 end Valid
 
 theorem Same.exists_preMid (h : Same s t) :

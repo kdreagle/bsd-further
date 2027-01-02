@@ -306,26 +306,6 @@ lemma Adm.fd_mono (hx : d.Adm x) (hx' : e.Adm x)
   rw [slab, slab, ht]
   exact sub_le_sub_right (he ht') _
 
-@[simp] lemma finReg_zero_degree [Zero V] : (0 : Deg L V).FinReg x ↔ Simple x :=
-  ⟨fun h => h.simple, fun h => ⟨h, fun _ => trivial⟩⟩
-
-@[simp] lemma slab_zero_degree [AddCommGroup V] (x : F L) :
-    (0 : Deg L V).slab x = 0 := by
-  funext t
-  change 0 - (if t ≤ 0 then 0 else 0) = (0 : V)
-  simp
-
-@[simp] lemma fd_zero_degree [NormedAddCommGroup V] [NormedSpace ℝ V] (x : F L) :
-    (0 : Deg L V).fd x = 0 := by simp [fd]
-
-lemma EBase.zero [Add V] [Zero V] [Preorder V] : (0 : Deg L V).EBase where
-  bot := trivial
-  top := trivial
-  inf _ _ := trivial
-  sup _ _ := trivial
-  deg_bot := rfl
-  supermod _ _ := le_rfl
-
 lemma EBase.map [Add V] [Zero V] [Preorder V] [Add W] [Zero W] [Preorder W]
     (h : d.EBase) (g : V → W)
     (hzero : g 0 = 0) (hadd : ∀ a b, g (a + b) = g a + g b)

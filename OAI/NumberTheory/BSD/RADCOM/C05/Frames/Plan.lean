@@ -173,8 +173,6 @@ def pc (z : Param m) : p.R.F := A.p p.h (p.c z)
 
 def center (i : Bool) (z : Param m) : p.R.F := p.R.embed (p.g i z)
 
-theorem g_apply (i z) : p.g i z = A.g p.h (p.test i z) := rfl
-
 theorem avg_g (i) : avg (gauss _) (fun z => p.g i z) = A.g p.h (p.T i) :=
   avg_linear _ _ _
 

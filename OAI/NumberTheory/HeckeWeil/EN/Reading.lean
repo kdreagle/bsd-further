@@ -24,9 +24,6 @@ lemma dist_reading (t u : ℝ) :
     dist (reading G A B t) (reading G A B u) = |t - u| * Real.sqrt A.rate := by
   simp [reading, dist_anchor, G.rate_eq, mul_comm]
 
-@[simp] lemma len_reading (t : ℝ) : len (reading G A B t) = A.rate * t := by
-  simp [reading, G.rate_eq]
-
 /-- The full reading line, including the negative parameters. -/
 def readingLine : Extract.Line (G (A ×ₑ B)) (Real.sqrt A.rate) where
   pt := reading G A B

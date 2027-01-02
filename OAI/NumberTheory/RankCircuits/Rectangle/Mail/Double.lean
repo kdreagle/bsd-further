@@ -1,7 +1,7 @@
 /- Modified by the bsd-further project from OpenAI Math, result 386. -/
 /- Changed for OAI.NumberTheory.EllipticRank: replaced old Twin bridge with double-hull analog of Vessel.Carry -/
 module
-public import OAI.NumberTheory.RankCircuits.Rectangle.Mail.Prepaid
+public import OAI.NumberTheory.RankCircuits.Rectangle.Vessel.Port
 public import OAI.NumberTheory.RankCircuits.Rectangle.Vessel.Curtain
 public import OAI.NumberTheory.RankCircuits.Rectangle.Vessel.Lift
 

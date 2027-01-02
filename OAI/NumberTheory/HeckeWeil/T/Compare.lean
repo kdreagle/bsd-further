@@ -35,23 +35,6 @@ structure Iso (g h : Gen K R) (e : g.X ≃ h.X) : Prop where
   s : ∀ x, g.s x = h.s (e x)
   tensor : ∀ i x, g.T i x = h.T i (e x)
 
-/--
-Produce a generator from a sparse view on abstract legs and their positions/scores.
-Useful for placement interpolation.
--/
-def placed
-    [Finite X]
-    {V : View S X} (hV : V.Separates)
-    (T : Matrix R X K)
-    (f : S → Plane) (s : X → ℝ) (hs : (V.map f).Score s)
-    : Gen K R where
-  X := X
-  view := V.map f
-  sep := fun _ _ h => hV (fun a => h (f a) _ rfl)
-  s := s
-  hs := hs
-  T := T
-
 /-- Adjoin an isolated class. -/
 def opRel (R : X → X → Prop) : Option X → Option X → Prop
   | none, none => True

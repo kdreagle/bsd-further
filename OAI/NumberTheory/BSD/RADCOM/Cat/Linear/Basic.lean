@@ -205,9 +205,6 @@ instance : MulAction K C.Arr where
   mul_smul a b f := by
     rw [← sca_comp _ rfl, Ob.sca_mul, comp_assoc, sca_comp b rfl, sca_comp a (tgt_smul b f)]
 
-@[simp] theorem smul_sca (a b : K) (X : C.Ob) : a • X.sca b = X.sca (a*b) := by
-  rw [← sca_comp _ (X.tgt_sca b), Ob.sca_mul]
-
 theorem add_smul (a b : K) (f : C.Arr) : (a+b) • f = a • f + b • f := by
   rw [← sca_comp _ rfl, Ob.sca_add, add_comp (by simp), sca_comp a rfl, sca_comp b rfl]
 
@@ -258,9 +255,5 @@ instance : Algebra K C.Center :=
 
 @[simp] theorem Center.app_algebraMap (a : K) (X : C.Ob) :
     (algebraMap K C.Center a).app X = X.sca a := rfl
-
-@[simp] theorem Center.smul_app (a : K) (z : C.Center) (X) :
-    (a • z).app X = a • z.app X := by
-  rw [Algebra.smul_def, Center.mul_app, Center.app_algebraMap, Arr.sca_comp a (z.tgt_app X)]
 
 end OAI.NumberTheory.BSD.RADCOM.Sheet

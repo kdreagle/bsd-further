@@ -274,12 +274,6 @@ lemma Sec.sum {s : Finset ι} {f : ι → Z → ℂ} (h : ∀ i ∈ s, T.Sec d z
     T.Sec d z fun x ↦ ∑ i ∈ s, f i x :=
   Sec.congr (mem_space.mp ((T.space d z).sum_mem h)) fun _ ↦ Finset.sum_apply ..
 
-lemma Sec.prod {s : Finset ι} {f : ι → Z → ℂ} {d : ι → ℤ} {z : ι → Z}
-    (h : ∀ i ∈ s, T.Sec (d i) (z i) (f i)) :
-    T.Sec (∑ i ∈ s, d i) (∑ i ∈ s, z i) fun x ↦ ∏ i ∈ s, f i x := by
-  simpa only [Finset.prod_fn] using
-    prod_sum_sum_rel (R := fun f d z => T.Sec d z f) (T.sec_const 1) .mul h
-
 /-- Converse to pull, given a stronger period condition. -/
 lemma sec_of_pull {n : ℕ} (hn : n ≠ 0) (hp : Period d f)
     (hf : T.Sec ((n:ℤ)^2*d) (n • z) (fun x ↦ f (n • x))) : T.Sec d z f := by

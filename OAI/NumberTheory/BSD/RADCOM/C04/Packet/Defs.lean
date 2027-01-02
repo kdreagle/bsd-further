@@ -83,12 +83,6 @@ structure Iso (s : Finset ℕ) (q' : PacketRF W P E) (f : HMat ℕ → (W.R P).A
     : (WallDom.rat s).Valid A → PacketRow s v
       → ∀ B w g b, ((W.gv P (.slot B w)).arr (f A)).map (q.cut A B w v g b) = q'.cut A B w v g b
 
-/-- Literal agreement. -/
-structure Agree (s : Finset ℕ) (q' : PacketRF W P E) : Prop where
-  wall : q.toWallRep.Agree (.rat s) q'.toWallRep
-  cut {A v}
-    : (WallDom.rat s).Valid A → PacketRow s v → ∀ B w g b, q.cut A B w v g b = q'.cut A B w v g b
-
 end Raw
 
 section Qualitative

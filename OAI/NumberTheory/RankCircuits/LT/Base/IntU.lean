@@ -22,9 +22,6 @@ variable {v} in
 lemma mem_intU {x : v.Fˣ} : x ∈ v.intU ↔ x.val ∈ v.int ∧ x⁻¹.val ∈ v.int :=
   Submonoid.mem_units_iff _ _
 
-@[simp] lemma intU_none (v : Spot K none) : v.intU = ⊤ := by
-  ext; simp [mem_intU]
-
 @[simp] lemma intU_iff {v : Spot K (some p)} {x : v.Fˣ} : x ∈ v.intU ↔ ‖x.val‖ = 1 := by
   simp only [mem_intU, mem_int, Units.val_inv_eq_inv_val, norm_inv,
     inv_le_one₀ (norm_pos_iff.mpr x.ne_zero)]

@@ -167,17 +167,9 @@ lemma le_hi (hd : D.Feasible) (he : E.ClosedLaw) (hx : D.Opt s x) (le : t ≤ s+
     x ≤ E.hi t :=
   le_sup_left.trans (he.le_hi (h.opt hd he.toFeasible hx (he.hi_opt t) le).2)
 
-lemma lo_le (hd : D.ClosedLaw) (he : E.Feasible) (hy : E.Opt t y) (le : t ≤ s+b) :
-    D.lo s ≤ y :=
-  (hd.lo_le (h.opt hd.toFeasible he (hd.lo_opt s) hy le).1).trans inf_le_right
-
 lemma hi (hd : D.ClosedLaw) (he : E.ClosedLaw) (le : t ≤ s+b) :
     D.hi s ≤ E.hi t :=
   h.le_hi hd.toFeasible he (hd.hi_opt s) le
-
-lemma lo (hd : D.ClosedLaw) (he : E.ClosedLaw) (le : t ≤ s+b) :
-    D.lo s ≤ E.lo t :=
-  h.lo_le hd he.toFeasible (he.lo_opt t) le
 
 end SortLe
 

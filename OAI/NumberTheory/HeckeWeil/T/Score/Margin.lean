@@ -24,10 +24,6 @@ lemma Light.bound {I : Type*} [Fintype I] {w d : ℝ} (h : Light I w d) (hw : 0 
     soft w f ≤ c + ↑d :=
   (OAI.NumberTheory.ExtendedRiemannHypothesis.soft_le_add_log_card hw hf).trans (add_le_add le_rfl (WithBot.coe_le_coe.mpr h))
 
-lemma le_of_thin {x y : WithBot ℝ} (h : ∀ ε : ℝ, 0 < ε → ∀ᶠ n : ℕ in atTop,
-    n • x ≤ n • y + ↑(n * ε)) : x ≤ y :=
-  le_of_dilute fun ε he => ((eventually_gt_atTop 0).and (h ε he)).exists
-
 section
 variable {S X : Type} {V : View S X} {n : ℕ}
 

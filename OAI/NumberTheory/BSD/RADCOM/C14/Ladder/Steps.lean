@@ -205,9 +205,6 @@ theorem shift' (hf : Stepped f) (c : ℝ) : Stepped (fun x => f (x + c)) := by
 theorem sub [Sub α] {g : ℝ → α} (hf : Stepped f) (hg : Stepped g) : Stepped (fun x => f x - g x) :=
   hf.zip hg (· - ·)
 
-theorem sup [Max α] {g : ℝ → α} (hf : Stepped f) (hg : Stepped g) : Stepped (fun x => f x ⊔ g x) :=
-  hf.zip hg (· ⊔ ·)
-
 end Stepped
 
 theorem OnGrid.of_separates (h : ∀ ⦃x y⦄, x ≤ y → f x ≠ f y → ∃ t ∈ s, x ≤ t ∧ t < y)

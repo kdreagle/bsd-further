@@ -45,8 +45,6 @@ abbrev Gates (F : Frame S) := Finset (Fence F)
 /-- Region allowed. -/
 def region (s : Gates F) : Set F.M := {k | ∀ f ∈ s, k ∈ f.side}
 
-@[simp] lemma region_empty : region (∅ : Gates F) = univ := by simp [region]
-
 @[simp] lemma region_insert (s : Gates F) (f) :
     region (insert f s) = region s ∩ f.side := by ext; simp [region,and_comm]
 

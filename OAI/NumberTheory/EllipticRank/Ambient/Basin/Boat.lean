@@ -45,7 +45,6 @@ abbrev master := z.keelData.master
 abbrev hot {p} := @Buoyant.hot _ z.keelData p
 abbrev hotPair {p} := @Buoyant.hotPair _ z.keelData p
 
-@[legal] theorem legal_master : Legal z.master := z.keelData.legal_master
 @[legal] theorem legal_hot : Legal (@hot z) := z.keelData.legal_hot
 @[legal] theorem legal_hotPair : Legal (@hotPair z) := z.keelData.legal_hotPair
 

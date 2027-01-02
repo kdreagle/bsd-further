@@ -110,13 +110,6 @@ open Classical in
 
 @[simp] theorem transpose_entry (A : G.MatZ I J) (j i) : A.transpose j i = A i j := rfl
 
-@[simp] theorem comp_pick_transpose_entry (A : G.MatZ I J) (p : K → J) (hp : Legal p) (i k) :
-    A.comp (pick G p hp).transpose i k = A i (p k) := by
-  rw [comp_entry,Integer.sum_eq_single (p k) _ _ _]
-  · rw [transpose_entry,pick_entry,ite_eq_left rfl,mul_one]
-  · intro j h; rw [transpose_entry,pick_entry,ite_eq_right (Ne.symm h),mul_zero]
-  · legal
-
 def id (G : Scale) (I : Obj.{0}) [G.Small I] : G.MatZ I I :=
   pick G (fun i => i)
 

@@ -67,21 +67,6 @@ theorem Group.map_zero (u : Grid R S) : X.map u (0) = 0 := _root_.map_zero (X.ma
 theorem Group.map_neg (u : Grid R S) (f : ∀ i, X (R i)) : X.map u (-f) = - X.map u f :=
   _root_.map_neg (X.mapAddHom u) f
 
-@[simp]
-theorem Group.map_sub (u : Grid R S) (f g : ∀ i, X (R i))
-    : X.map u (f - g) = X.map u f - X.map u g :=
-  _root_.map_sub (X.mapAddHom u) f g
-
-@[simp]
-theorem Group.map_nsmul (u : Grid R S) (n : ℕ) (f : ∀ i, X (R i))
-    : X.map u (n • f) = n • X.map u f :=
-  _root_.map_nsmul (X.mapAddHom u) n f
-
-@[simp]
-theorem Group.map_zsmul (u : Grid R S) (n : ℤ) (f : ∀ i, X (R i))
-    : X.map u (n • f) = n • X.map u f :=
-  _root_.map_zsmul (X.mapAddHom u) n f
-
 end Map
 
 section Morphisms

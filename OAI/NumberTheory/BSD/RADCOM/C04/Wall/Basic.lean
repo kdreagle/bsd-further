@@ -153,14 +153,6 @@ theorem typed (h : W.Agree D W') (dc : D.Closed) (t : W.Typed D) : W'.Typed D wh
     rw [← h.d hA hp, ← h.X hA, ← h.X (dc.step hA hp)]
     exact t.on hA hp
 
-theorem into (h : W.Agree D W') (dc : D.Closed) (hA : D.Valid A) (hp : D.Step p) :
-    W.into p A = W'.into p A :=
-  h.d (dc.back hA hp) hp
-
-theorem im (h : W.Agree D W') (dc : D.Closed) (hA : D.Valid A) (hp : D.Step p) :
-    W.im p A = W'.im p A :=
-  congrArg Arr.im (h.into dc hA hp)
-
 end Agree
 
 end OAI.NumberTheory.BSD.RADCOM.WallRep

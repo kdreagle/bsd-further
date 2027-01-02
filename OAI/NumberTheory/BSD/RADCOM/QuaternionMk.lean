@@ -18,8 +18,6 @@ namespace OAI.NumberTheory.BSD.RADCOM
 
 @[simps] def qmk (a b c d : ℝ) : ℍ := ⟨a, b, c, d⟩
 
-theorem qmk_eta (x : ℍ) : qmk x.re x.imI x.imJ x.imK = x := rfl
-
 theorem qmk_eq (a b c d : ℝ) : qmk a b c d = a • (1 : ℍ) + b • qi + c • qj + d • qk := by
   ext <;> simp
 

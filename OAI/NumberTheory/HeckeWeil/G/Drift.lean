@@ -35,16 +35,6 @@ lemma center_iff_coupling : Center x ↔ coupling x 0 x 0 = 0 := by
 lemma Center.drift_zero (hx : Center x) : drift x 0 = 0 := by
   simp [drift, center_iff_coupling.mp hx]
 
-lemma drift_ten_r (x x' : W A) (y : W B) : drift (x ⊗ᵍ y) (x' ⊗ᵍ y) = drift x x' := by
-  unfold drift coupling
-  rw [← W.dist_act (F.shuffle ..)]
-  simp
-
-lemma drift_ten_l (x : W A) (y y' : W B) : drift (x ⊗ᵍ y) (x ⊗ᵍ y') = drift y y' := by
-  unfold drift coupling
-  rw [← W.dist_act (F.shuffle ..)]
-  simp
-
 variable [CompleteCat W]
 
 private lemma dist_sq_powPt (x x' : W A) (n : ℕ) :
@@ -96,9 +86,5 @@ lemma drift_triangle (x y z : W A) : drift x z ≤ drift x y + drift y z := by
     ((tendsto_drift ..).add (tendsto_drift ..)) fun n => ?_
   rw [← add_div]
   exact div_le_div_of_nonneg_right (dist_triangle ..) (by positivity)
-
-lemma drift_ten_le (x x' : W A) (y y' : W B) :
-    drift (x ⊗ᵍ y) (x' ⊗ᵍ y') ≤ drift x x' + drift y y' := by
-  simpa [drift_ten_l, drift_ten_r] using drift_triangle (x ⊗ᵍ y) (x' ⊗ᵍ y) (x' ⊗ᵍ y')
 
 end OAI.NumberTheory.HeckeWeil.G

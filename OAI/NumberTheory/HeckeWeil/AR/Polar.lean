@@ -67,9 +67,6 @@ lemma _root_.Filter.Tendsto.size {ι : Type*} {l : Filter ι}
     Continuous (fun i => size (f i)) :=
   continuous_size.comp hf
 
-lemma pair_eq (x y : X) :
-    pair x y = (size x ^ 2 + size y ^ 2 - dist x y ^ 2) / 2 := rfl
-
 lemma dist_sq_eq (x y : X) :
     dist x y ^ 2 = size x ^ 2 + size y ^ 2 - 2 * pair x y := by
   rw [pair]; ring

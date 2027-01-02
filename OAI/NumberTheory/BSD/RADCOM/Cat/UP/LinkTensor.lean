@@ -32,20 +32,4 @@ theorem Cut.mul [F.Rect] (h : l.Cut A u) (k : m.Cut B v) :
   rw [UP.cut_mul h.fits k.fits, toLink_mul, Link.cut_mul _ _ h.up_le k.up_le,
     h.transport, k.transport]
 
-variable [∀ i, (C i).Tag] [D.Tag]
-
-def tag (l : F.UPLink) (r : ℝ) : F.UPLink where
-  src i := (l.src i).tag r
-  tgt := l.tgt.tag r
-  fits := l.fits.tag r
-  dom := by rw [UP.ob_tag l.fits]; exact F.dom_tag l.dom _
-  iso := (l.toLink.tag r).iso
-  iso_on := by
-    simpa only [Link.src_tag, Link.tgt_tag, src_toLink, tgt_toLink, UP.ob_tag l.fits]
-      using (l.toLink.tag r).iso_on
-  isIso := Link.isIso _
-
-@[simp, wt] theorem src_tag (l : F.UPLink) (r : ℝ) :
-    (l.tag r).src = fun i => (l.src i).tag r := rfl
-
 end OAI.NumberTheory.BSD.RADCOM.Sheet.Map.UPLink

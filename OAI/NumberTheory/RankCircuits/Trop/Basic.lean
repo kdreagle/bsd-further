@@ -89,9 +89,6 @@ theorem mono_scale (h : x ≼ₐ[g] y) (hs : scale g ≼ₐ[g'] 1) : x ≼ₐ[g'
   rw [pow_mul]
   exact mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (scale_pos g).le hm n) (abs_nonneg y)
 
-theorem weaken (h : x ≼ y) : x ≼ₐ[g] y :=
-  h.mono_scale (scale_two g)
-
 theorem add_of_abs_le (h : |x| ≤ |y|) : x+y ≼ₐ[g] y := by
   refine ⟨1, ?_⟩; rw [pow_one]
   apply (abs_add_le x y).trans
@@ -131,11 +128,6 @@ theorem Much.nonzero (h : x ≺ₐ[g] y) : y ≠ 0 := fun e => h (e ▸ Grow.zer
 
 theorem Grow.trans_much (h : x ≼ₐ[g] y) (h' : y ≺ₐ[g] z) : x ≺ₐ[g] z :=
   fun e => h' (e.trans h)
-
-theorem Much.trans_grow (h : x ≺ₐ[g] y) (h' : y ≼ₐ[g] z) : x ≺ₐ[g] z :=
-  fun e => h (h'.trans e)
-
-theorem Much.trans (h : x ≺ₐ[g] y) (h' : y ≺ₐ[g] z) : x ≺ₐ[g] z := h.trans_grow h'.grow
 
 theorem Much.add (h : x ≺ₐ[g] z) (h' : y ≺ₐ[g] z) : x+y ≺ₐ[g] z := by
   refine add_of_dominant (· ≺ₐ[g] z) h h' ?_

@@ -183,18 +183,6 @@ lemma sum {ι : Type*} {s : Finset ι} {L : ι → Line (mp I)} {d : ι → Matr
     IsMat (∑ i ∈ s, L i) (∑ i ∈ s, d i) :=
   sum_rel zero .add h
 
-lemma countable : Set.Countable {L : Line (mp I) | ∃ d, IsMat L d} := by
-  obtain ⟨S,c,hS⟩ := exists_countable_span
-    (fun x : Γ × (I → ℤ) => theta.pull (C11EC.row x.1 x.2))
-  apply c.mono
-  rintro L ⟨d,h⟩
-  change L ∈ S
-  induction h with
-  | zero => exact S.zero_mem
-  | row b y => exact hS (b,y)
-  | add _ _ h₁ h₂ => exact S.add_mem h₁ h₂
-  | neg _ h₁ => exact S.neg_mem h₁
-
 end IsMat
 
 open scoped Matrix

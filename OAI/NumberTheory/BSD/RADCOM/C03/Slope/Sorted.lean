@@ -153,11 +153,6 @@ lemma Sortable.plus (h : D.Sortable) (f : L → ℝ)
 
 variable [TopologicalSpace L]
 
-lemma ClosedLaw.restrict_le [OrderClosedTopology L] (h : D.ClosedLaw)
-    (ne : ∃ x, D.Reg x ∧ x ≤ b) :
-    (D.restrict (· ≤ b)).ClosedLaw :=
-  ⟨h.toSortable.restrict_le ne, h.usc.restrict isClosed_Iic⟩
-
 lemma ClosedLaw.restrict_ge [OrderClosedTopology L] (h : D.ClosedLaw)
     (ne : ∃ x, D.Reg x ∧ a ≤ x) :
     (D.restrict (a ≤ ·)).ClosedLaw :=

@@ -96,10 +96,6 @@ attribute [simp] p0_i0 p0_i1 p1_i0 p1_i1
 theorem unzip (hz : z ∈ s.total.full) : s.zip (s.p0 z) (s.p1 z) = z := by
   rw [zip_p, id_apply hz]
 
-theorem exists_zip (hz : z ∈ s.total.full) :
-    ∃ x ∈ s.left.full, ∃ y ∈ s.right.full, s.zip x y = z :=
-  ⟨_, s.on_p0.apply_mem _, _, s.on_p1.apply_mem _, s.unzip hz⟩
-
 @[simp] theorem zip_zero_left (y : C.El) : s.zip 0 y = s.i1 y := by simp [zip]
 @[simp] theorem zip_zero_right (x : C.El) : s.zip x 0 = s.i0 x := by simp [zip]
 
@@ -115,9 +111,6 @@ def box (U V : C.Cut) : C.Cut := s.p0.comap U ⊓ s.p1.comap V
 
 theorem mem_box : z ∈ s.box U V ↔ z ∈ s.total.full ∧ s.p0 z ∈ U ∧ s.p1 z ∈ V := by
   rw [box, Cut.mem_inf, mem_comap, mem_comap, and_and_and_comm, src_p0, src_p1, and_self]
-
-@[wt] theorem box_le_full (U V : C.Cut) : s.box U V ≤ s.total.full :=
-  fun _ h => (s.mem_box.mp h).1
 
 theorem zip_mem_box_of_mem (hx : x ∈ U) (hy : y ∈ V) : s.zip x y ∈ s.box U V := by
   rw [mem_box, p0_zip, p1_zip]
@@ -147,17 +140,6 @@ theorem comap_i0_box (U V : C.Cut) :
 
 @[simp, wt] theorem mono_i0 : s.i0.Mono :=
   mono_of_left_inv (g := s.p0) (by simp)
-
-theorem im_i0 : s.i0.im = s.box s.left.full ⊥ := by
-  simp [box_eq]
-
-theorem ker_p1 : s.p1.ker = s.box s.left.full ⊥ := by
-  rw [box, comap_bot]
-  rwₒ [comap_full, src_p0, inf_eq_right.mpr (by wt)]
-
-theorem map_p1_box (U V : C.Cut) :
-    s.p1.map (s.box U V) = V ⊓ s.right.full := by
-  simp [box_eq, map_sup, ← map_comp, map_id]
 
 @[simp, wt] theorem epi_p1 : s.p1.Epi :=
   epi_of_right_inv (g := s.i1) (by simp)

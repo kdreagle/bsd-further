@@ -57,15 +57,6 @@ namespace Fork
 
 variable (s : C.Fork)
 
-theorem len_split {U : C.Cut} (hu : U ≤ s.total.full) :
-    len U = len (s.p1.map U) + len (s.i0.comap U) := by
-  rwₒ [s.mono_i0.len_comap, s.im_i0, ← s.ker_p1, inf_comm, len_map_add]
-
-theorem len_box {U V : C.Cut} (hu : U ≤ s.left.full) (hv : V ≤ s.right.full) :
-    len (s.box U V) = len U + len V := by
-
-  rwₒ [s.len_split, s.map_p1_box, s.comap_i0_box, inf_of_le_left hv, inf_of_le_left hu, add_comm]
-
 /-- Count the first column, then count the second modulo the enlarged target. -/
 private theorem gain_columns (f : C.Arr) (U U' Z : C.Cut) :
     f.gain (s.box U U') Z =

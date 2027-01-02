@@ -153,15 +153,6 @@ lemma eventually_left (t : ℝ) :
 namespace Supports
 variable {g} {x : X}
 
-lemma mono {g' : Levels} (h : g.Supports x) (h' : range g ⊆ range g') :
-    g'.Supports x := by
-  intro s t hst
-  apply h
-  intro i
-  obtain ⟨j, he⟩ := h' (mem_range_self i)
-  rw [← he]
-  exact hst j
-
 lemma gap (h : g.Supports x) (i : Fin g.n)
     {t} (l : g i.castSucc < t) (r : t ≤ g i.succ) :
     cut x t = cut x (g i.succ) :=
@@ -233,9 +224,6 @@ lemma supports_round (x : X) : g.Supports (g.round x) := g.supports_flag _
 
 lemma cut_round (x : X) (i : Fin g.n) : cut (g.round x) (g i.succ) = cut x (g i.succ) :=
   g.cut_flag (g.sample_anti x) i
-
-lemma Supports.round {g : Levels} {x : X} (h : g.Supports x) : g.round x = x :=
-  (g.supports_round x).ext h (g.cut_round x)
 
 end Levels
 

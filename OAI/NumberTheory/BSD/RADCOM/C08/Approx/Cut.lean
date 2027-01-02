@@ -107,9 +107,6 @@ theorem im_zero : im (0 : R) = ⊥ := rfl
 namespace Cut
 
 @[simp]
-theorem mem_top (x : R) : x ∈ (⊤ : Cut R) := mem_im.mpr ⟨_, one_mul x⟩
-
-@[simp]
 theorem mem_bot : x ∈ (⊥ : Cut R) ↔ x = 0 := by
   rw [← im_zero, mem_im]
   simp [eq_comm]

@@ -270,13 +270,6 @@ theorem conjugates_based (hx : x ∈ based K) (i : ℕ) :
   rw [← he, coeff_map]
   exact ((minpoly (↥(fiber 1 K)) x).coeff i).property
 
-include hN in
-lemma conjugates_fiber (hK : HasRoots K N) (hx : x ∈ fiber N K) (i) :
-    (conjugates x).coeff i ∈ fiber 1 K :=
-  let _ := hN
-  let _ := hK
-  conjugates_based hx.2 i
-
 /-! ### Descending polynomial descriptions -/
 
 def Here (K : Subfield ℂ) (p : Polynomial ℂ) : Prop := ∀ i, p.coeff i ∈ K

@@ -138,19 +138,6 @@ lemma iso_concat_flip (x x' : QBox A E) :
     (x.concat x').Iso (x'.concat x) (.refl _) (.refl _) :=
   ⟨.sumComm .., by rintro (_|_) <;> rfl, by rintro (_|_) _ _ <;> rfl⟩
 
-lemma Iso.le (h : x.Iso x' (.refl _) (.refl _)) : x ≤ x' := by
-  obtain ⟨g,hs,hc⟩ := h
-  refine le_of_columns fun c => ?_
-  rw [hs, funext (fun a => funext (hc c a))]
-  exact x'.column (g c)
-
-lemma Iso.perm_relabel_le (h : x.Iso y e f) : (x.perm e).relabel f ≤ y :=
-  (((x.iso_perm e).trans ((x.perm e).iso_relabel f)).symm.trans h |>.congr
-    (by simp) (by simp)).le
-
-lemma Good.iso (hx : x.Good) (h : x.Iso y e f) : y.Good :=
-  ((hx.perm e).relabel f).mono h.perm_relabel_le
-
 lemma Full.iso [Finite B] (hx : x.Full) (h : x.Iso y e f) : y.Full := by
   let := Fintype.ofFinite B; let := Fintype.ofEquiv B e.symm
   obtain ⟨g,_,hc⟩ := h

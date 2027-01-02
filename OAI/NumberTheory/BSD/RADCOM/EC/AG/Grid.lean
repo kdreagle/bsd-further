@@ -166,32 +166,6 @@ def equalizer (u v : X ⟶ Y) : X.Sub where
   mem x := u x = v x
   map_mem g _ h := by rw [u.natural, v.natural]; exact congrArg _ (funext h)
 
-lemma map_mem_of_large (U : X.Sub) (g : Grid R S) (x : ∀ i, X (R i))
-    (h : g.Large (fun i => U (x i))) : U (X.map g x) := by
-  obtain ⟨d,rfl⟩ := h
-  rw [map_pre]
-  exact U.map_mem d (fun i => i.2)
-
-instance : SemilatticeSup X.Sub where
-  sup U V := {
-    mem x := U x ∨ V x
-    map_mem g x h := by
-      let W : Bool → X.Sub
-        | false => U
-        | true => V
-      have : ∀ i, ∃ b, W b (x i) := fun i => (h i).elim (fun a => ⟨false, a⟩) (fun a => ⟨true, a⟩)
-      obtain ⟨b, hb⟩ := g.exists_large _ this
-      cases b
-      · exact .inl (U.map_mem_of_large g x hb)
-      · exact .inr (V.map_mem_of_large g x hb)
-  }
-  le_sup_left _ _ _ _ := Or.inl
-  le_sup_right _ _ _ _ := Or.inr
-  sup_le _ _ _ h k _ x a := Or.elim a (h x) (k x)
-
-@[simp] lemma sup_apply (U V : X.Sub) {T} (x : X T) :
-    (U ⊔ V : X.Sub) x ↔ U x ∨ V x := Iff.rfl
-
 end Space.Sub
 
 section unary
@@ -216,12 +190,6 @@ variable (V : Bundle X m)
 
 @[simp] lemma act_one_id (x : X D) : V.act (.one (.id A D) x) = 1 :=
   V.proj (fun _ : Unit => D) () _
-
-lemma map_sect_one {s : Matrix m Unit X.Fn} (hs : s ∈ V.sects)
-    (f : D →ₐ[A] S) (x : X D) :
-    s.map (Fn.eval (X.mapOne f x)) =
-      V.act (.one f x) * (s.map (Fn.eval x)).map f :=
-  mem_sects.mp hs (.one f x)
 
 end Bundle
 

@@ -21,9 +21,6 @@ variable [Fintype A]
 lemma expect_prod [Fintype B] (f : A × B → ℝ) :
     𝔼 x, f x = 𝔼 a, 𝔼 b, f (a, b) := by simpa using expect_product univ univ f
 
-lemma expect_equiv [Fintype B] (e : A ≃ B) (f : B → ℝ) :
-    𝔼 a, f (e a) = 𝔼 b, f b := Fintype.expect_equiv e _ _ (fun _ => rfl)
-
 lemma mass_eq_expect (f : A → α) (i : α) [DecidablePred (fun a => f a = i)] :
     mass f i = 𝔼 a, if f a = i then (1 : ℝ) else 0 := prob_eq_expect _
 
@@ -122,14 +119,6 @@ lemma Uniform.finite [Finite A] [Nonempty A] {f : A → α} (h : Uniform f) : Fi
 
 lemma Uniform.nonempty [Nonempty A] {f : A → α} (_h : Uniform f) : Nonempty α :=
   Nonempty.map f inferInstance
-
-lemma Uniform.surjective [Finite A] [Nonempty A] {f : A → α} (h : Uniform f) :
-    Function.Surjective f := by
-  intro i
-  have : 0 < Nat.card {a // f a = i} :=
-    pos_of_mul_pos_left ((h i).symm ▸ Nat.card_pos) (Nat.zero_le (Nat.card α))
-  obtain ⟨⟨a, h⟩⟩ := (Nat.card_pos_iff.mp this).1
-  exact ⟨a, h⟩
 
 section
 variable [Finite A] [Nonempty A] {f : A → α}

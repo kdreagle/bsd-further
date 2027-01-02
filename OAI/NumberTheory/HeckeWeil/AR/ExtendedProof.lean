@@ -25,10 +25,6 @@ variable {X : Type*} [ELat X]
 theorem eD_triangle (x y z : X) : eD x z ≤ eD x y + eD y z :=
   Raw.triangle x y z
 
-@[simp]
-theorem eD_zero {x y : X} : eD x y = 0 ↔ x = y :=
-  Raw.zero_iff
-
 @[fun_prop]
 theorem continuous_eCall (x y : X) : Continuous (eCall x y) :=
   Raw.eCall_cont x y
@@ -263,10 +259,6 @@ end Raw
 
 theorem eD_inf_right_le (x y z : X) : eD (x ⊓ z) (y ⊓ z) ≤ eD x y :=
   Raw.inf_le x y z
-
-@[simp]
-theorem eD_move (x y : X) (s : ℝ) : eD (move x s) (move y s) = eD x y :=
-  Raw.move_both x y s
 
 theorem eD_move_self (x : X) (s : ℝ) :
     eD (move x s) x = ENNReal.ofReal (Real.sqrt (mass X) * |s|) :=

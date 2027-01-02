@@ -91,9 +91,6 @@ lemma sub (hp : LipAt p x) (hq : LipAt q x) : LipAt (fun y => p y - q y) x :=
   let ⟨_, ht, _, hq⟩ := hq
   ⟨_, inter_mem hs ht, _, (hp.mono inter_subset_left).sub (hq.mono inter_subset_right)⟩
 
-lemma neg (hp : LipAt p x) : LipAt (fun y => -p y) x := by
-  simpa using (const 0).sub hp
-
 lemma sum {ι : Type*} {s : Finset ι} {g : ι → X → E} (h : ∀ i ∈ s, LipAt (g i) x) :
     LipAt (fun y => ∑ i ∈ s, g i y) x := by
   rw [← Finset.sum_fn s g]

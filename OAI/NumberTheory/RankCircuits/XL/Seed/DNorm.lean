@@ -59,16 +59,6 @@ lemma rel_base {I : D K} (hI : 0 ≤ I) :
     D.norm,← h,FractionalIdeal.coeIdeal_absNorm]
   rfl
 
-lemma scale (I : D K) (x : Kˣ) :
-    I.lat.map (AddMonoidHom.mulLeft (x : K)) = lat (divisor (x : K) + I) := by
-  ext y
-  refine ⟨?_,fun h ↦ ?_⟩
-  · rintro ⟨z,hz,rfl⟩
-    exact mul_lat ((lat_iff x.ne_zero).mpr le_rfl) hz
-  have := mul_lat ((lat_iff (inv_ne_zero x.ne_zero)).mpr le_rfl) h
-  rw [divisor_inv, neg_add_cancel_left] at this
-  exact ⟨_,this,mul_inv_cancel_left₀ x.ne_zero y⟩
-
 lemma rel_add (J : D K) {I : D K} (h : 0 ≤ I) :
     ((lat (J+I)).relIndex J.lat : ℚ) = I.norm := by
   -- Translation by J preserves the quotient module up to isomorphism.

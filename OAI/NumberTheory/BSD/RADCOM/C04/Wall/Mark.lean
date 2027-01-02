@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 public import OAI.NumberTheory.BSD.RADCOM.C04.Wall.Defs
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Linear.Defs
@@ -91,10 +92,6 @@ def Intertwine (D : WallDom) (P : HMat ℕ → Prop)
     (m' : MarkMap T C) (f : HMat ℕ → C.Arr) : Prop :=
   ∀ ⦃A H s⦄, D.Valid A → P H → s ∈ T.H H →
     f (A + H) ⊚ m H A s = m' H A s ⊚ f A
-
-/-- Agreeing on domain. -/
-def Agree (D : WallDom) (P : HMat ℕ → Prop) (m' : MarkMap T C) : Prop :=
-  ∀ ⦃A H s⦄, D.Valid A → P H → s ∈ T.H H → m H A s = m' H A s
 
 /-- Translate input, as in `WallRep.shift`. -/
 def shift (B : HMat ℕ) : MarkMap T C :=

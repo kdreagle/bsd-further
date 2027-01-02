@@ -19,7 +19,6 @@ lemma pair_eq_of_cut {X Y : Type*} [Flags X] [Flags Y] {x : X} {y z : Y} {c : â„
   dsimp only
   rw [layer, h, ht, tailLen, sub_mul, ite_mul, zero_mul]
 
-alias rotates_cadd := Rotates.cadd_left
 alias cadd_interchange := Rotates.interchange
 alias pair_cadd_cadd := Rotates.pair_cadd_cadd
 alias coneFlat_cadd := ConeFlat.exists_max_sum

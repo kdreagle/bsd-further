@@ -46,10 +46,6 @@ lemma isometry : Isometry (fun x : W A => e x) :=
 @[simp] lemma center (x : W A) : Center (e x) ↔ Center x := by
   simp [Center, ← e.ten]
 
-lemma chord [CompleteCat W] [CompleteCat V] (x y : W A) (t) :
-    e (chord x y t) = chord (e x) (e y) t :=
-  e.isometry.map_chord x y t
-
 lemma dil [Lat W] [Lat V] [Conic W] [Conic V] (t : ℝ) (x : W A) :
     e (dil t x) = dil t (e x) :=
   e.isometry.map_dil (e.zero A) x t

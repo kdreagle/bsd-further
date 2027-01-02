@@ -22,10 +22,6 @@ theorem arr_add_ker (f : C.Arr) (h : ℓ.Local f.src.full) : ℓ.arr f + ℓ f.k
 theorem sup (hu : ℓ.Local U) (hv : ℓ.Local V) (hd : Disjoint U V) : ℓ (U ⊔ V) = ℓ U + ℓ V := by
   rw [← ℓ.val hu hv, hd.eq_bot, zero, zero_add]
 
-theorem map_eq_gap (f : C.Arr) (hu : ℓ.Local U) (hu' : U ≤ f.src.full)
-    : ℓ (f.map U) = ℓ.gap U f.ker :=
-  eq_sub_iff_add_eq.mpr (ℓ.map f hu hu')
-
 section Strict
 
 variable [ℓ.Strict]

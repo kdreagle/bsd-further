@@ -73,12 +73,6 @@ lemma soft_le_iff_types [Fintype X] {d : ℝ} (hd : 0 ≤ d) (w : X → ℝ) {z 
   obtain ⟨n, hn, hc⟩ := ((eventually_gt_atTop 0).and (eventually_log_types X hd hε)).exists
   exact ⟨n, hn, by rwa [Nat.card_eq_fintype_card] at hc⟩
 
-lemma soft_le_of_types [Fintype X] {d : ℝ} (hd : 0 ≤ d) (w : X → ℝ) {z : EReal}
-    (h : ∀ (n : ℕ), 0 < n → ∀ (c : X → Fin (n+1)) (x : Fin n → X), wordType x = c →
-      ↑(((∑ i, w (x i)) + d * Real.log (Nat.card {y : Fin n → X // wordType y = c})) / n) ≤ z) :
-    embedBot (soft d (fun x => ↑(w x))) ≤ z :=
-  (soft_le_iff_types hd w).mpr h
-
 /-- Different histograms can give the same total score. Each attained score
 needs just one trial, with all words of that score available as labels. -/
 lemma soft_le_iff_score [Fintype X] {d : ℝ} (hd : 0 ≤ d) (w : X → ℝ) {z : EReal} :

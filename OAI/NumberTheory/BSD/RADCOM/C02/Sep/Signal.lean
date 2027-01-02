@@ -130,9 +130,6 @@ at score 0 with a slice singling it out.
 -/
 def Lit (x : QBox A E) : Prop := ∀ a : A, ∃ v, x.Has v 0 ∧ ∃ i, ∀ b, v b i = if b = a then 1 else 0
 
-lemma Lit.mono (hx : x.Lit) (h : x ≤ y) : y.Lit :=
-  fun a => (hx a).imp fun _ hv => ⟨hv.1.mono h, hv.2⟩
-
 lemma Lit.full [Finite A] (hx : x.Lit) : x.Full := by
   let := Fintype.ofFinite A
   refine full_iff.mpr fun b hb a => ?_

@@ -33,12 +33,6 @@ def restrictLinear : C.Linear K where
   mul X x y := by rw [map_mul]; exact Linear.mul X _ _
   one X := by rw [map_one]; exact Linear.one (K := L) X
 
-variable [C.Linear K] [C.Tower K L]
-
-theorem Tower.compatible [C.Tensor] [C.Compatible L] : C.Compatible K where
-  tensor X Y a := by
-    simpa only [Tower.sca] using Compatible.tensor X Y (algebraMap K L a)
-
 end Tower
 
 section rational

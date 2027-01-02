@@ -260,10 +260,6 @@ lemma spray_exact (hz : W.branchEval σ j z ≠ 0) (q : ℕ) :
       · exact Ideal.mul_mem_right _ _ (spray_last _ _ _ _)
       · exact (sub_eq_iff_eq_add'.mp hx).symm
 
-def step_link (hz : W.branchEval σ j z ≠ 0) (q : ℕ)
-    : Link (sprayLat σ j q z) ⊤ (sprayLat σ j (q + 1) z) (sprayLat σ j 1 z) :=
-  Link.of_comap_sup _ (hg.spray_exact hz q)
-
 lemma spray_chain (hz : Value σ j z a) (q : ℕ) :
     Chain True (sprayLat σ j q z) ⊤ (q * a) := by
   refine Chain.of_exact (fun n => sprayLat σ j n z) _ ?_ (hg.spray_exact hz.ne)

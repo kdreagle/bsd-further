@@ -112,11 +112,6 @@ end Sub
 
 end Obj
 
-theorem Descends.hom_roll {f : kx.Arr X.wire Y.wire} (h : Descends X Y f)
-    (x : X.El s) (t : G.R) :
-    h.hom (x.roll t) = (h.hom x).roll t := by
-  induction x using Obj.El.ind; simp
-
 namespace Obj.El
 
 variable (z : (X ×ₕ Y).El s) (t : G.R)

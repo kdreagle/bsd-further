@@ -171,15 +171,6 @@ theorem unique (hg : IsCanonical L g) (hh : IsCanonical L h) : g = h := by
     exact sub_nonpos.mp (diff.nonpos v x)
   exact funext fun r => funext fun v => funext fun x => (le hg hh r v x).antisymm (le hh hg r v x)
 
-/-- Any rigidified unit section has norm identically one. -/
-theorem unit
-    (hg : IsCanonical L g) (hs : s ∈ L.sects) (u : IsUnit s) (e : s (0 : X (LR.self KB)) = 1)
-    (v : Abs r) (x : X (LR.self KB))
-    : v.abs (s x) * g.weight v x = 1 := by
-  obtain ⟨k, hk, h⟩ := exists_rigid hs u e
-  rw [hg.unique hk]
-  exact h v x
-
 end IsCanonical
 end Gauge
 
@@ -219,11 +210,6 @@ theorem Canonical.sum {ι : Type*} {S : Finset ι} {L : ι → Line X} (h : ∀ 
     : (∑ i ∈ S, L i).Canonical :=
   good.sum_mem h
 
-theorem Canonical.of_rigid (hs : s ∈ L.sects) (u : IsUnit s) (e : s (0 : X (LR.self KB)) = 1)
-    : L.Canonical := by
-  obtain ⟨k, hk, -⟩ := Gauge.IsCanonical.exists_rigid hs u e
-  exact ⟨k, hk⟩
-
 omit [X.Group] in
 private theorem normalize (hs : s ∈ L.sects) (u : IsUnit s) (o : X (LR.self KB))
     : ∃ t ∈ L.sects, IsUnit t ∧ t o = 1 ∧ (s o : KB) • t = s := by
@@ -232,10 +218,6 @@ private theorem normalize (hs : s ∈ L.sects) (u : IsUnit s) (o : X (LR.self KB
   · rw [Algebra.smul_def]
     exact ((isUnit_iff_ne_zero.mpr (inv_ne_zero hn)).map _).mul u
   · exact inv_mul_cancel₀ hn
-
-theorem Canonical.of_unit (hs : s ∈ L.sects) (u : IsUnit s) : L.Canonical :=
-  let ⟨_, ht, ut, et, _⟩ := normalize hs u 0
-  of_rigid ht ut et
 
 /-! Extend additively so the formal size arithmetic doesn't have to
 mention side conditions at every step. No estimates on this arbitrary

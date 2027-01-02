@@ -30,10 +30,6 @@ variable (N : ℕ) [NeZero N]
     res N (upper u) = GL2.upper (ZHat.res N u) :=
   GL2.map_upper (ZHat.res N) u
 
-@[simp] lemma res_lower (u : ZHat) :
-    res N (lower u) = GL2.lower (ZHat.res N u) :=
-  GL2.map_lower (ZHat.res N) u
-
 lemma exists_res_det (x : GL2 (ZMod N)) (u : UnitHat) (e : x.det = UnitHat.res N u) :
     ∃ k, res N k = x ∧ det k = u := by
   obtain ⟨k,rfl⟩ := res_surjective N x

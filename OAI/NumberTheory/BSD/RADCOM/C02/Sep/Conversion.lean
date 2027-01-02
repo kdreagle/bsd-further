@@ -42,10 +42,6 @@ lemma Has.pass {x : QBox A E} {v r} (h : x.Has v r) (p : (E → ℚ) →ₗ[ℚ]
   have hv : v a = ∑ c, b c • x.col c a := by ext; simp [h]
   simp [QBox.pass, hv]
 
-lemma pass_mono {x y : QBox A E} (h : x ≤ y) (p : (E → ℚ) →ₗ[ℚ] (F → ℚ)) :
-    x.pass p ≤ y.pass p :=
-  le_of_columns fun c => (column_le h c).pass p
-
 lemma Full.of_pass [Finite A] {x : QBox A E} {p : (E → ℚ) →ₗ[ℚ] (F → ℚ)}
     (h : (x.pass p).Full) : x.Full := by
   let := Fintype.ofFinite A

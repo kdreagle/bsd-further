@@ -32,9 +32,4 @@ lemma mem_iff_fixed {z : ℂ} :
   obtain ⟨x,rfl⟩ := North.of_gal_fixed K (x := z) fun g => h _ (fixes_of_gal g)
   exact x.property
 
-variable {L : Amb} {g h : AutC}
-
-lemma Fixes.mono (hg : Fixes g L) (e : K ≤ L) : Fixes g K :=
-  fun x hx => hg x (e hx)
-
 end OAI.NumberTheory.ShaFiniteness

@@ -109,10 +109,6 @@ theorem lin_add (h : B'.Integral g c d)
 theorem lin_neg (h : B.Integral g c d) : E.lin I c d (-B) = - E.lin I c d B := by
   rw [eq_neg_iff_add_eq_zero, ← E.lin_add I h, neg_add_cancel, lin_zero]
 
-theorem lin_sub (h : B'.Integral g c d)
-    : E.lin I c d (B - B') = E.lin I c d B - E.lin I c d B' := by
-  rw [sub_eq_add_neg, sub_eq_add_neg, E.lin_add I h.neg, E.lin_neg I h]
-
 theorem lin_nsmul (h : B.Integral g c d) (n : ℕ) : E.lin I c d (n • B) = n • E.lin I c d B := by
   induction n with
   | zero => rw [zero_smul, lin_zero, zero_smul]
@@ -175,13 +171,6 @@ theorem lin_select [Finite κ] (f : κ → ι) : E.lin I (c ∘ f) c (QMat.selec
 
 @[simp]
 theorem lin_one [Finite ι] : E.lin I c c 1 = 𝟙 _ := E.lin_select I c id
-
-theorem lin_axis_diagId [DecidableEq ι] (s : Finset ι) (i : ι)
-    : E.lin I c c (QMat.diagId s) ≫ E.axis A c i = if i ∈ s then E.axis A c i else 0 := by
-  rw [E.lin_axis_of_unique I c c i]
-  · by_cases hi : i ∈ s <;> simp [QMat.diagId_apply, hi]
-  · intro j hj
-    simp [QMat.diagId_apply, Ne.symm hj]
 
 /-! ## Rows -/
 

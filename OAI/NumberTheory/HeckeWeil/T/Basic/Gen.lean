@@ -66,8 +66,6 @@ lemma full_wire (K R : Type) [Field K] [Finite R] (a : Plane) : (wire K R a).Ful
 
 lemma Full.shift (h : g.Full) (c : ℝ) : (g.shift c).Full := h
 
-lemma Full.move (h : g.Full) (f : Plane → Plane) : (g.move f).Full := h
-
 lemma full_left_iff [Fintype R] [Finite D] (h : g.Full) (A : Matrix D R K) :
     (g.left A).Full ↔ LinearIndependent K A := by
   let := Fintype.ofFinite D

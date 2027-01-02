@@ -34,9 +34,6 @@ lemma energy_mono (hf : ∀ ⦃x⦄, d.FinReg x → e.FinReg x)
   energy_le_iff.mpr (fun _ hx =>
     (EReal.coe_le_coe (sub_le_sub (hle hx) le_rfl)).trans (hf hx).obj_le_energy)
 
-lemma Same.obj (h : d.Same e) (hx : d.FinReg x) : d.obj x = e.obj x :=
-  congrArg (· - _) (hx.fd_congr (fun _ => h.eq))
-
 lemma Same.energy (h : d.Same e) : d.energy = e.energy :=
   le_antisymm
     (energy_mono (fun _ => h.finReg.mp) fun _ hx => (hx.fd_congr (fun _ => h.eq)).le)

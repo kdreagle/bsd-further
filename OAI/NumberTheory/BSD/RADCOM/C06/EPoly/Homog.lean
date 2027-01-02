@@ -74,15 +74,6 @@ lemma d_self (hp : p.Homog k) (x : E) : (Eul.d x • p) x = k * p x := by
 
 end Homog
 
-lemma d_pow_apply (p : Poly E) (v x : E) (n : ℕ) :
-    (d v ^ n • p) x = n.factorial * (line x v p).coeff n := by
-  induction n generalizing p with
-  | zero => simp
-  | succ n ih =>
-    rw [pow_succ, mul_smul, ih, ← derivative_line, coeff_derivative, Nat.factorial_succ]
-    push_cast
-    ring
-
 end Poly
 
 open Filter Topology Polynomial

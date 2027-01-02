@@ -172,16 +172,6 @@ theorem abs_dot_le_of_nonneg {X : Form v} (hx : 0 ≤ X) (A : Form v)
   rw [map_neg, map_smul, norm_neg, smul_eq_mul] at h₂
   exact abs_le'.mpr ⟨h₁, h₂⟩
 
-theorem abs_dot_le (X A : Form v) : |X.dot A| ≤ Fintype.card B.idx * (‖X‖ * ‖A‖) := by
-  rw [dot_eq]
-  calc
-    _ ≤ ∑ i, |(X i).dot (A i)| := Finset.abs_sum_le_sum_abs _ _
-    _ ≤ ∑ _i : B, ‖X‖ * ‖A‖ :=
-      Finset.sum_le_sum fun i _ =>
-        (SymMat.abs_dot_le _ _).trans <|
-          mul_le_mul (norm_apply_le _ _) (norm_apply_le _ _) (norm_nonneg _) (norm_nonneg _)
-    _ = _ := by simp
-
 variable {A C : Form v}
 
 theorem PD.smul (h : A.PD) {c : ℝ} (hc : 0 < c) : (c • A).PD := fun i => (h i).smul hc

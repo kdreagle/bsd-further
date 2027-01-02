@@ -89,9 +89,6 @@ lemma mul (hx : v.Bdd x) (hy : v.Bdd y) : v.Bdd (x*y) := by
 lemma sub (hx : v.Bdd x) (hy : v.Bdd y) : v.Bdd (x-y) := by
   obtain ⟨_,hx⟩ := hx; obtain ⟨_,hy⟩ := hy; exact (hx.sub hy).bdd
 
-lemma neg (hx : v.Bdd x) : v.Bdd (-x) := by
-  obtain ⟨_,hx⟩ := hx; exact hx.neg.bdd
-
 lemma pow (hx : v.Bdd x) (n : ℕ) : v.Bdd (x^n) := by
   obtain ⟨_,hx⟩ := hx; exact (hx.pow n).bdd
 

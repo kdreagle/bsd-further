@@ -68,11 +68,6 @@ theorem model_cut [F.PP] [G.PP] (r : η.Respects) (d : F.Dom X)
 
 include i
 
-theorem faithful [G.Faithful] : F.Faithful where
-  inj {f g} _ _ _ _ := by
-    rwₒ [← (i.model f.src).arr_inj (i.model f.tgt), model_arr, model_arr]
-    assumption
-
 theorem essSurj [G.EssSurj] (dom : ∀ X, G.Dom X → F.Dom X) : F.EssSurj where
   ess_surj Y := by
     obtain ⟨m, e⟩ := EssSurj.ess_surj (F := G) Y

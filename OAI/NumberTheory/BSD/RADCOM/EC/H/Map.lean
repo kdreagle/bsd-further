@@ -85,10 +85,6 @@ lemma Hmap_mul (ht : t ∈ (N-M).sects) (hs : s ∈ (M-L).sects) (x : L.H n) :
   rw [←Bundle.Hmap_mul, Bundle.Hmap_congr _
     (Bundle.mul_mem (bundle_hom ht) (bundle_hom hs)) (by ext; simp [Matrix.mul_apply])]
 
-lemma Hmap_add (hs : s ∈ (M-L).sects) (ht : t ∈ (M-L).sects) (x : L.H n) :
-    Hmap ((M-L).sects.add_mem hs ht) n x = Hmap hs n x + Hmap ht n x :=
-  Bundle.Hmap_add (bundle_hom hs) (bundle_hom ht) x
-
 lemma Hmap_smul (hs : s ∈ (M-L).sects) (r : A) (x : L.H n) :
     Hmap ((M-L).sects.smul_of_tower_mem r hs) n x = r • Hmap hs n x :=
   Bundle.Hmap_smul (bundle_hom hs) r x

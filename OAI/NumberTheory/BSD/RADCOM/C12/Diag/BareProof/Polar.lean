@@ -225,21 +225,10 @@ public lemma total {I : Type} [Finite I] {P : I → Pack F L} {B : I → _}
     (fun z => D.stable_total t (fun i =>
       ⟨(a i).bundle z, ((a i).eta z).trans (e i)⟩))
 
-public lemma transport (a : M.Ready c P B) (e : f.src = P.base) (i : f.Iso) :
-    M.Ready c (P.transport f) (fun z => D.transport (B z) f) :=
-  of_isom a (a.nl.transport e i) (P.isom_transport e i)
-    fun z => D.chart_full.move (a.bundle z) (e.trans (a.eta z).symm) i
-
 variable [Shifted L] [F.Here] in
 public lemma shift (a : M.Ready c P B) (r : ℝ) :
     M.Ready (fun i => c i + r) P (fun z => (D.place none).shift ((z.lim U).R * r) (B z)) :=
   move a (tendsto_const_nhds.congr fun _ => (add_sub_cancel_left ..).symm)
-
-variable [Shifted L] [F.Here] in
-public lemma congr (a : M.Ready c P B) (e : c =ᶠ[(U : Filter ι)] d) : M.Ready d P B := by
-  have l : Tendsto (d-c) U (𝓝 0) := tendsto_const_nhds.congr'
-    (e.mono fun _ h => (sub_eq_zero.mpr h.symm).symm)
-  simpa using move a l
 
 public lemma pre (a : M.Ready c P B) {x} (hx : P.Wit x) (rx : D.Reg (B 1) x) :
     M.Ready c (P.pre x) (fun z => D.pre (B z) x) :=

@@ -189,20 +189,12 @@ theorem ColLE.trans (h : A.ColLE B) (h' : B.ColLE C) : A.ColLE C := by
   obtain ⟨Y, rfl⟩ := h'
   exact ⟨Y * X, by rw [← mul_assoc]⟩
 
-theorem ColLE.mul_right (h : A.ColLE B) (X : QMat ι δ) : (A * X).ColLE B := (mul_colLE A X).trans h
-
 theorem ColLE.adj (h : A.ColLE B) : A.adj.RowLE B.adj := by
   obtain ⟨X, rfl⟩ := h
   exact ⟨X.adj, by rw [adj_mul]⟩
 
 theorem rowLE_adj_adj : A.adj.RowLE B.adj ↔ A.ColLE B :=
   ⟨fun h => by simpa only [adj_adj] using h.adj, ColLE.adj⟩
-
-theorem ColLE.add (h : A.ColLE B) (h' : A'.ColLE B) : (A + A').ColLE B := by
-  rw [colLE_iff_colProj_mul, mul_add, h.colProj_mul, h'.colProj_mul]
-
-theorem ColLE.sub (h : A.ColLE B) (h' : A'.ColLE B) : (A - A').ColLE B := by
-  rw [colLE_iff_colProj_mul, mul_sub, h.colProj_mul, h'.colProj_mul]
 
 @[simp]
 theorem zero_colLE (B : QMat κ η) : (0 : QMat κ ι).ColLE B := by
@@ -227,20 +219,6 @@ theorem colLE_diagId {s} : A.ColLE (diagId s) ↔ A.Rows s := by
 @[simp]
 theorem colLE_colProj : A.ColLE B.colProj ↔ A.ColLE B := by
   rw [colLE_iff_colProj_mul, colProj_colProj, ← colLE_iff_colProj_mul]
-
-@[simp]
-theorem colProj_colLE : A.colProj.ColLE B ↔ A.ColLE B :=
-  ⟨fun h => (show A.ColLE A.colProj by simp).trans h, fun h => h.mul_right A.pinv⟩
-
-theorem ColLE.proj_mul_proj (h : A.ColLE B) : B.colProj * A.colProj = A.colProj :=
-  (colProj_colLE.mpr h).colProj_mul
-
-theorem ColLE.proj_mul_proj' (h : A.ColLE B) : A.colProj * B.colProj = A.colProj := by
-  rw [← adj_eq_iff, adj_mul, adj_colProj, adj_colProj, h.proj_mul_proj]
-
-theorem IsFullRow.colLE (h : B.IsFullRow) (A : QMat κ ι) : A.ColLE B := by
-  have := h.finite
-  rw [colLE_iff_colProj_mul, colProj_eq_one.mpr h, one_mul]
 
 variable {v : QCol κ}
 
@@ -270,8 +248,6 @@ theorem disjoint_rowSpace_adj_adj :
     Disjoint A.adj.rowSpace B.adj.rowSpace ↔ Disjoint A.colSpace B.colSpace := by
   rw [colSpace_eq_map, colSpace_eq_map]
   exact (disjoint_map_orderIso_iff (Submodule.orderIsoMapComap adjLinearEquiv)).symm
-
-theorem ColLE.space_le (h : A.ColLE B) : A.colSpace ≤ B.colSpace := colLE_iff_space_le.mp h
 
 end
 
@@ -335,9 +311,6 @@ section
 
 variable {A : QMat κ ι} {B : QMat κ η}
 
-theorem IsFullRow.colSpace_eq_top (h : A.IsFullRow) : A.colSpace = ⊤ :=
-  top_unique fun _ _ => colLE_iff_mem.mp (h.colLE _)
-
 theorem ColLE.isFullRow (h : A.ColLE B) (hA : A.IsFullRow) : B.IsFullRow := fun _ hx =>
   hA _ (h.mul_eq_zero hx)
 
@@ -359,10 +332,6 @@ theorem Rows.rowSpace_pick {s} (h : A.Rows s) : (pick s * A).rowSpace = A.rowSpa
 instance (A : QMat ι κ) : FiniteDimensional ℝ A.rowSpace := by
   obtain ⟨s, h⟩ := A.exists_rows
   rw [← h.rowSpace_pick, rowSpace]
-  infer_instance
-
-instance (A : QMat ι κ) : FiniteDimensional ℝ A.colSpace := by
-  rw [colSpace_eq_map]
   infer_instance
 
 @[simp]

@@ -100,23 +100,14 @@ lemma cut_send (x t) : cut (D.send j x) t = D.copy j (cut x t) :=
 lemma send_zero : D.send j 0 = 0 :=
   Push.push_zero (X := F L) (Y := F L) (D.copy j).toPush
 
-lemma send_anchor (r) : D.send j (anchor r) = anchor r :=
-  Push.push_anchor (X := F L) (Y := F L) (D.copy j).toPush r
-
 lemma send_dil (r x) : D.send j (dil r x) = dil r (D.send j x) :=
   Push.push_dil (X := F L) (Y := F L) (D.copy j).toPush r x
 
 lemma send_shift (x r) : D.send j (shift x r) = shift (D.send j x) r :=
   Push.push_shift (X := F L) (Y := F L) (D.copy j).toPush x r
 
-lemma send_ind (U) : D.send j (indic U) = indic (D.copy j U) :=
-  Push.push_ind (X := F L) (Y := F L) (D.copy j).toPush U
-
 lemma send_mono : Monotone (D.send j) :=
   Push.push_mono (X := F L) (Y := F L) (D.copy j).toPush
-
-lemma pair_send (x y) : pair (D.send j x) (D.send j y) = pair x y :=
-  (Embed.pair_push (X := F L) (Y := F L) (D.copy j).embed x y).trans (one_mul _)
 
 lemma send_on {x : F L} (h : Lives D.base x) : D.S.On {j} (D.send j x) := by
   intro t

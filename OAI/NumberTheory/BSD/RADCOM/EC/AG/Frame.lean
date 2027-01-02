@@ -148,12 +148,6 @@ lemma FF.line (h : X.FF) (L : Line X) : ∃ s, L.Frame s := by
   obtain ⟨e,he⟩ := h L.bundle
   exact ⟨_, Line.Frame.bundle_iff.mp he⟩
 
-lemma FF.iso (h : X.FF) (d : X ≅ Y) : Y.FF := by
-  intro m _ _ V
-  obtain ⟨e,he⟩ := h (V.pull d.hom)
-  have eq : (V.pull d.hom).pull d.inv = V := congrArg V.pull d.inv_hom_id
-  exact ⟨_, eq ▸ he.pull d.inv⟩
-
 end Space
 
 namespace Bundle

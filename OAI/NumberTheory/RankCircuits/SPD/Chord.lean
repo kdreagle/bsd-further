@@ -271,13 +271,6 @@ theorem logdet_flat (g : GL n ℝ) (a : n → ℝ) :
     (flat g a).logdet = 2 * Real.log g.val.det + ∑ i, a i := by
   rw [flat, logdet_pull, logdet_diagE]
 
-theorem logdet_chord (t : ℝ) :
-    (p.chord q t).logdet = (1-t)*p.logdet+t*q.logdet := by
-  obtain ⟨g,a,b,rfl,rfl⟩ := exists_flat p q
-  simp only [chord_flat, logdet_flat, Pi.add_apply, Pi.smul_apply, smul_eq_mul,
-    Finset.sum_add_distrib, ← Finset.mul_sum]
-  ring
-
 theorem dsq_scale (r s : ℝ) :
     (p.scale r).dsq (q.scale s) = p.dsq q + 2 * (s-r) * (q.logdet - p.logdet)
       + Fintype.card n * (s-r)^2 := by

@@ -120,8 +120,6 @@ theorem independent (h : L.Same R) : L.Independent ↔ R.Independent := by
   unfold Independent
   rw [h.shape.dim, h.size]
 
-theorem strict (h : L.Same R) : L.width.Strict R.width := h.shape.strict
-
 theorem valid_width (h : L.Same R) : L.shape.Valid false R.width := h.shape.valid.mpr R.valid_width
 
 theorem of_fits

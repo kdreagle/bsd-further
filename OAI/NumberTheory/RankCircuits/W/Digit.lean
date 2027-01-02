@@ -22,10 +22,6 @@ private lemma D_int (p : Nat.Primes) (x : ℤ) :
   rw [D_spec,map_intCast]
   simpa using congrArg (Int.cast : ℤ → Ainf p) hy
 
-lemma unit_int {x : ℤ} (hx : ¬(p.val:ℤ) ∣ x) : IsUnit (x : Ainf p) := by
-  rw [unit_ghost _ 0, map_intCast, cp_norm_int_unit]
-  exact hx
-
 /-- Congruence modulo p^k is equivalent to agreement of all k digits
 after reducing the arithmetic differentials modulo the maximal ideal. -/
 lemma int_digits (p : Nat.Primes) (k : ℕ) (x y : ℤ) :

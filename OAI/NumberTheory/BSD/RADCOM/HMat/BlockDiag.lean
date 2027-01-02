@@ -183,10 +183,6 @@ theorem blockDiag_push_slot (f : C → HMat ι) (c : C)
   apply ext
   simp [QMat.slot_mul_blockDiag, QMat.mul_assoc]
 
-@[simp]
-theorem blockDiag_select_slot (f : C → HMat ι) (c : C) : (blockDiag f).select (Prod.mk c) = f c :=
-  blockDiag_push_slot f c
-
 theorem blockDiag_select (f : C → HMat ι) (g : C → κ → ι)
     : blockDiag (fun c => (f c).select (g c))
       = (blockDiag f).select (fun p => (p.1, g p.1 p.2)) := by

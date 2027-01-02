@@ -151,12 +151,6 @@ public theorem Isom.swap (P Q : Pack F L) : (P * Q).Isom (Q * P) (P.base.swap Q.
 public theorem Isom.map_wit (h : P.Isom Q f) (hx : P.Wit x) : Q.Wit (f.map x) :=
   (wit_map h.toTight h.iso.mono hx.le).mpr hx
 
-public theorem Isom.plusMul (P Q R : Pack F L) :
-    ((P + Q) * R).Isom (P * R + Q * R) (P.base.plusMul Q.base R.base) :=
-  of_match
-    (((Graph.fst P Q).mul (.id R)).pair ((Graph.snd P Q).mul (.id R)))
-    (D.chart_monoidal.plusMul P.bundle Q.bundle R.bundle)
-
 public theorem Isom.mulPlus (P Q R : Pack F L) :
     (P * (Q + R)).Isom (P * Q + P * R) (P.base.mulPlus Q.base R.base) :=
   of_match
@@ -213,9 +207,6 @@ private theorem same_move [Shifted L] (u) (P : Pack F L) :
 public theorem Same.of_graph (h : P.Graph Q P.base.id) (k : Q.Graph P P.base.id) : P.Same Q :=
   Same.of_isom ⟨.of_split_mono h k (id_comp rfl), Ob.iso_id _⟩
 
-public theorem Same.price_iff (h : P.Same Q) : (P.Price x t ↔ Q.Price x t) :=
-  ⟨Same.price h, Same.price (Same.symm h)⟩
-
 public theorem Same.wit_iff (h : P.Same Q) : (P.Wit x ↔ Q.Wit x) :=
   ⟨Same.wit h, Same.wit (Same.symm h)⟩
 
@@ -231,12 +222,6 @@ public theorem Same.shift_mul [Shifted L] (P Q : Pack F L) (u v) :
     ((P * Q).shift (u + v)).Same (P.shift u * Q.shift v) := by
   simpa only [Pack.shift, line_add_pf, mul_assoc] using
     Same.mul (Same.refl (line F L u)) (Same.mul (same_move v P) (Same.refl Q))
-
-public theorem Same.shift_plus [Shifted L] (P Q : Pack F L) (u) :
-    ((P + Q).shift u).Same (P.shift u + Q.shift u) := by
-  apply Same.of_isom
-  simpa only [Pack.shift, base_mul, base_line_pf, base_plus, one_mul, Ob.one_mulPlus] using
-    Isom.mulPlus (line F L u) P Q
 
 public theorem Same.isom_congr (h : P.Same R) (k : Q.Same S) (hf : P.Isom Q f) : R.Isom S f :=
   ⟨Same.tight_congr h k hf.toTight, hf.iso⟩

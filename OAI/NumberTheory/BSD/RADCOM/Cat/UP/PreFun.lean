@@ -1,3 +1,4 @@
+/- Modified by the bsd-further project from OpenAI Math, result 386. -/
 module
 
 public import OAI.NumberTheory.BSD.RADCOM.Cat.UP.Defs
@@ -57,11 +58,6 @@ class Inverts : Prop where
 class MidExact : Prop where
   mid {f g} : FitsArr U f → FitsArr U g →
     (∀ᶠ i in (U : Filter ι), Exact (f i) (g i)) → Exact (p.arr f) (p.arr g)
-
-/-- Preserves componentwise short exact sequences. -/
-class Short : Prop where
-  short {f g} : FitsArr U f → FitsArr U g →
-    (∀ᶠ i in (U : Filter ι), ShortExact (f i) (g i)) → ShortExact (p.arr f) (p.arr g)
 
 class LengthPreserving [D.Length] : Prop where
   tendsto_rk {X} : Fits U X → Tendsto (fun i => (X i).rk) U (𝓝 (p.ob X).rk)

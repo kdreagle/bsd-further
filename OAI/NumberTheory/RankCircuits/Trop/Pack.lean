@@ -116,14 +116,6 @@ theorem Decode.exists_div_self (hx : Decode b f c x) (h : c.check b = true) :
     refine ⟨env 0 ^ n * w, ?_⟩
     rw [digit.symm.trans digit', hw, div_mul_div_comm]
 
-/-- A balanced monomial with unit value evaluates to one. The environment
-may contain nonunits, including zeros at unused indices in a field. -/
-theorem Decode.eq_one (hx : Decode b f c x) (h : c.check b = true) (u : IsUnit x) :
-    x = 1 := by
-  obtain ⟨z, rfl⟩ := hx.exists_div_self h
-  rw [div_eq_mul_inv] at u
-  exact (IsUnit.mul_iff.mp u).1.div_self
-
 end
 
 /-- Bundle algebraic assumptions since certificates are instanced many times. -/

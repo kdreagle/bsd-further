@@ -103,9 +103,6 @@ def tgt (t : Test X S) : X.Fn →ₐ[A] S := Fn.eval (X.map t.grid t.x)
 
 abbrev post (t : Test X S) (f : X ⟶ Y) : Test Y S := ⟨t.grid, fun i => f (t.x i)⟩
 
-lemma src_post (t : Test X S) (f : X ⟶ Y) (s : Y.Fn) :
-    (t.post f).src s = t.src (f.comap s) := rfl
-
 lemma tgt_post (t : Test X S) (f : X ⟶ Y) (s : Y.Fn) :
     (t.post f).tgt s = t.tgt (f.comap s) := by
   change s (Y.map t.grid _) = s (f (X.map t.grid _))

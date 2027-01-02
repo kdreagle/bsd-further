@@ -64,22 +64,3 @@ attribute [rich 800] Boxed.internal IsInternal.boxed
 attribute [rich high] isInternal_const
 
 @[rich] theorem IsInternal.id : IsInternal (fun i : I => i) := by is_internal
-
-@[rich_pull] theorem IsPredicate.pull {J : Obj} {p : I → Prop} (h : IsPredicate p)
-    {f : J → I} (hf : IsInternal f) :
-    IsPredicate (fun j => p (f j)) :=
-  (predicate_iff _).mpr (((predicate_iff _).mp h).comp hf)
-
-@[rich 710] theorem IsPredicate.petit {p : I → Prop} (h : IsPredicate p) : Petit p := by
-  -- The truth value itself is a finite test.
-  have : Testable (fixed Prop) := by
-    refine ⟨inferInstance, 1, ?_⟩
-    have bound := horizonN_gt (Nat.card Prop)
-    standardize with bound
-    simpa only [pow_one] using bound.le
-  refine ⟨h.legal, (OnKernel.test ((predicate_iff p).mp h)).mp ?_⟩
-  exact fun _ _ e => heq_of_eq (std_inj.mp e)
-
-@[rich 100] theorem Petit.predicate {p : I → Prop} (h : Petit p) : IsPredicate p := by
-  obtain ⟨_,r,q,l,rfl⟩ := h.factor
-  exact l.predicate.pull (isInternal_arr r)

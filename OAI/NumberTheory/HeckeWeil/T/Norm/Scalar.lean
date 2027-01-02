@@ -87,11 +87,6 @@ namespace Tariff
 
 variable {K X Y : Type} [Field K] (C : Tariff K) [Finite X]
 
-lemma mass_single [DecidableEq X] (x : X) (a : K) : C.mass (Pi.single x a) = C.scalar a := by
-  let := Fintype.ofFinite X
-  rw [mass_eq, soft_single _ x, Pi.single_eq_same]
-  intro y hy; simp [hy]
-
 lemma marks_single [DecidableEq X] (s) (x : X) (a : K) :
     C.marks s (Pi.single x a) = C.scalar a + ↑(s x) := by
   let := Fintype.ofFinite X

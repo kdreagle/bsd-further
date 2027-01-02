@@ -100,11 +100,6 @@ theorem rect_blocks (p : Nat.Primes) (a : ℝ) (m n : ℕ) :
   (exact_powers_iff (fun k => rect p k a) (LinearMap.mulLeft _ (p.val : Ainf p))
     (fun _ _ h => rect_mono h le_rfl) rect_zero).mp (rect_exact p a) m n
 
-@[no_expose]
-def rectStep (p : Nat.Primes) (k : ℕ) (a : ℝ)
-    : Link (rect p k a) ⊤ (rect p (k + 1) a) (rect p 1 a) :=
-  Link.of_comap_sup _ (rect_exact p a k)
-
 lemma rect_chain (k : ℕ) (ha : t → Attain p a) :
     Chain t (rect p k a) ⊤ (k * max a 0) := by
   rcases le_total a 0 with h|h
@@ -206,15 +201,6 @@ lemma cell_torsion_iff {y : Cell p k a} :
     have hk : k ≤ l + (k - l) := by omega
     obtain ⟨z, hz⟩ := pow_dvd_pow (p.val : Ainf p) hk
     rw [cell_mul, ← mul_smul, ← pow_add, hz, mul_comm, mul_smul, cell_kill_p, smul_zero]
-
-/-- If killed by p^l, lift visibly divisible by p^(k-l). -/
-lemma cell_lift_p (ha : Attain p a) (hl : l ≤ k) {y : Cell p k a}
-    (hy : (p.val : Ainf p) ^ l • y = 0) :
-    ∃ x : Ainf p, cell p k a ((p.val : Ainf p) ^ (k-l) * x) = y :=
-  -- Retain the named arguments for callers of the earlier lemma.
-  let _ := ha
-  let _ := hl
-  cell_torsion_iff.mp hy
 
 /-- Embed a basic layer of shorter depth into a rectangle.
 This is the annihilator calculation on the image of its generator. -/

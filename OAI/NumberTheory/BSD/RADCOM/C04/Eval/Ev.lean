@@ -96,12 +96,5 @@ theorem len_eval (ω : w.Ev) {X U} (hx : v.Local X) (hu : U ≤ X.full)
   let _ := hx -- Keep the named argument for callers. Restriction only needs the bound.
   length_restrict h ω hu
 
-include h in
-theorem exists_eval
-    : ∃ f : w.Ev → v.Ev,
-      Continuous f ∧ w.law.map f = v.law ∧ Function.Surjective f
-        ∧ ∀ ω ⦃X U⦄, v.Local X → U ≤ X.full → (f ω).len U = ω.len (F.c.cut U) :=
-  ⟨h.eval, h.continuous_eval, h.map_eval, surjective_restrict h, fun ω _ _ hx hu => h.len_eval ω hx hu⟩
-
 end Coh.Map.Places
 end OAI.NumberTheory.BSD.RADCOM

@@ -60,12 +60,6 @@ theorem colSpace_hcat (A : QMat κ ι) (B : QMat κ η) :
     (hcat A B).ColLE C ↔ A.ColLE C ∧ B.ColLE C := by
   simp only [colLE_iff_space_le, colSpace_hcat, sup_le_iff]
 
-@[simp] theorem colLE_hcat_left (A : QMat κ ι) (B : QMat κ η) :
-    A.ColLE (hcat A B) := (hcat_colLE.mp (.refl _)).1
-
-@[simp] theorem colLE_hcat_right (A : QMat κ ι) (B : QMat κ η) :
-    B.ColLE (hcat A B) := (hcat_colLE.mp (.refl _)).2
-
 end Stack
 
 @[simp] theorem disjoint_colSpace_adj_adj {A : QMat ι κ} {B : QMat η κ} :

@@ -266,23 +266,13 @@ theorem rowProj_adj : A.adj.rowProj = A.colProj := by
   rw [rowProj, pinv_adj, ← adj_mul, mul_pinv_self, adj_colProj]
 
 @[simp]
-theorem colProj_adj : A.adj.colProj = A.rowProj := by
-  rw [colProj, pinv_adj, ← adj_mul, pinv_mul_self, adj_rowProj]
-
-@[simp]
 theorem rowProj_pinv : A.pinv.rowProj = A.colProj := by rw [rowProj, pinv_pinv, mul_pinv_self]
-
-@[simp]
-theorem colProj_pinv : A.pinv.colProj = A.rowProj := by rw [colProj, pinv_pinv, pinv_mul_self]
 
 @[simp]
 theorem mul_rowProj : A * A.rowProj = A := mul_pinv_mul' A
 
 @[simp]
 theorem colProj_mul : A.colProj * A = A := mul_pinv_mul A
-
-@[simp]
-theorem rowProj_mul_pinv : A.rowProj * A.pinv = A.pinv := pinv_mul_pinv A
 
 @[simp]
 theorem rowProj_zero : (0 : QMat ι κ).rowProj = 0 := by simp [rowProj]
@@ -412,10 +402,6 @@ theorem IsFullRow.mul_pinv_self [Finite ι] (h : A.IsFullRow) : A * A.pinv = 1 :
 
 theorem IsFullCol.pinv_mul_self [Finite κ] (h : A.IsFullCol) : A.pinv * A = 1 :=
   h.cancel (by rw [mul_pinv_mul', mul_one])
-
-@[simp]
-theorem colProj_eq_one [Finite ι] : A.colProj = 1 ↔ A.IsFullRow :=
-  ⟨fun he => isFullRow_of_mul_eq_one (X := A.pinv) he, IsFullRow.mul_pinv_self⟩
 
 @[simp]
 theorem rowProj_eq_one [Finite κ] : A.rowProj = 1 ↔ A.IsFullCol :=

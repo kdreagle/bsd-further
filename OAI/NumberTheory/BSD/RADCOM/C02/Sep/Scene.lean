@@ -32,10 +32,6 @@ lemma bounds (i : Slots) {x : QBox i E} {m : ℝ} (h : x.Range m) :
 lemma capped (i : Slots) {x : QBox i E} {m : ℝ} (h : x.Range m) :
     Capped (s.pt i x) := ⟨m, 0, by simpa using v.bounds i h⟩
 
-lemma zero (i : Slots) {x : QBox i E} (h : x.Range 0) : s.pt i x = 0 := by
-  obtain ⟨a,b⟩ := v.bounds i h
-  exact le_antisymm b (by simpa using a)
-
 end Valued
 
 lemma Renders.valued [Fintype E] {s : Scene H E} {p : Panel E}

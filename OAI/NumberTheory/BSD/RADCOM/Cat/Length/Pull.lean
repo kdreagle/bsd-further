@@ -32,10 +32,6 @@ theorem pullCharge_apply (q : D.Charge) {A : C.Ob} {U} (h : U ≤ A.full)
 theorem pullCharge_preserves (q : D.Charge) : F.Preserves (F.pullCharge q) q := fun _ _ _ h =>
   (F.pullCharge_apply q h).symm
 
-@[simp]
-theorem obj_pullCharge (q : D.Charge) (A : C.Ob) : (F.pullCharge q).obj A = q.obj (F.ob A) := by
-  rw [Charge.obj, Charge.obj, F.pullCharge_apply q le_rfl, F.cut_fullT]
-
 variable [D.Length]
 
 @[instance_reducible]

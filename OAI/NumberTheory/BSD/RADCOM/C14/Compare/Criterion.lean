@@ -126,24 +126,6 @@ private theorem atThreshold {A B : W.C.Ob} {f : W.C.Back.Arr}
   rw [l.len_eq le, div_le_iff₀ l.bmass_pos, n.bmass_bred hh.le a.bundle]
   linarith only [mul_le_mul_of_nonneg_left hs hh.le,g,hq]
 
-private theorem bound {A B : W.C.Ob} {f : W.C.Back.Arr}
-    (a : Positive A) (b : W.Neutral B) (hf : f :ₒ A.back ⟶ B.back)
-    (hs : len (W.Harr f).ker ≤ 0.0012 * W.r A)
-    {ρ : ℝ} (hp : 0 < ρ) :
-    ∀ᶠ q : Nat.Primes in cofinite,
-      len ((W.place q).bredArr (ρ * logPrime q) f).ker ≤ 0.0013 := by
-  let c := W.cost A (W.H A).full - W.cost A (W.Harr f).ker
-  have lim : Tendsto (fun q => (ρ * logPrime q) * (0.0001 * W.r A)) cofinite atTop :=
-    (tendsto_logPrime.const_mul_atTop hp).atTop_mul_const
-      (mul_pos (by norm_num) a.pos)
-  filter_upwards [lim.eventually (eventually_ge_atTop c)] with q hq
-  exact atThreshold a b hf hs hp q hq
-
-public theorem eventually {B} (a : Positive (P.D.S B (width d)))
-    (h : B.mass ≤ width d) {ρ : ℝ} (hp : 0 < ρ) :
-    ∀ᶠ q : Nat.Primes in cofinite, len (K.cut q (ρ * logPrime q) B) ≤ 0.0013 :=
-  bound a K.neutral (K.on B) (K.small h) hp
-
 end Criterion
 
 public theorem Trim.positive {n B} (t : Trim P.D d n B) (g : P.Good 1) :

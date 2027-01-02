@@ -38,7 +38,6 @@ structure ConeMap [MetricSpace S] [MetricSpace T] [Zero S] [Zero T]
   zero : f 0 = 0
   smul (a : ℝ) (ha : 0 ≤ a) (x) : f (a • x) = a • f x
 
-
 variable [MetricSpace S] [MetricSpace T] [MetricSpace U] [MetricSpace V]
   [Zero S] [Zero T] [Zero U] [Zero V]
   [SMul ℝ S] [SMul ℝ T] [SMul ℝ U] [SMul ℝ V]
@@ -103,10 +102,6 @@ lemma Charts.brush : Charts (Brush ι) := by
     h.isom, h.zero, h.smul, ⟨toLp _ v, PiLp.ext hv⟩, toLp _ w, PiLp.ext hw⟩
 
 lemma Charts.grove : Charts (Grove E) := euclidean.prod brush
-
-lemma Charts.one (h : Charts S) (x : S) : (1:ℝ) • x = x := by
-  obtain ⟨_,_,_,_,_,_,_,hs,⟨v,rfl⟩,-⟩ := h x x
-  rw [← hs _ zero_le_one, one_smul]
 
 lemma Charts.smul_zero (h : Charts S) {a : ℝ} (ha : 0 ≤ a) : a • (0:S) = 0 := by
   obtain ⟨_,_,_,_,_,_,hz,hs,-⟩ := h 0 0

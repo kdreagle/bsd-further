@@ -47,63 +47,6 @@ private theorem Live.four_span (h : S.Live t) (P : ℍ → Prop)
   obtain ⟨x, y, z, u, rfl⟩ := h.anchor_coords q
   exact add (smul x one) (add (smul y b) (add (smul z i) (smul u ib)))
 
-/-- Quaternion induction on anchor paths. -/
-theorem Live.span
-    (h : S.Live t)
-    (b a : Color) (P : ℍ → Prop) (path : ∀ w, Walk b w a → (∀ x ∈ w, S.Anchor x) → P (S.eval t w))
-    (add : ∀ {x y}, P x → P y → P (x + y)) (smul : ∀ (c : ℝ) {x}, P x → P (c • x))
-    (q : ℍ)
-    : P q := by
-  have m (w) (hw : Walk M w M) (ha : ∀ x ∈ w, S.Anchor x) : P (S.eval t w) := by
-    have hp := path _ (((S.wh b).rev.append hw).append (S.wh a))
-    rw [eval_append, eval_append, h.eval_rev, h.eval_hop, h.eval_hop, star_one, one_mul, mul_one]
-      at hp
-    apply hp
-    intro x hx
-    simp only [List.mem_append] at hx
-    rcases hx with (hx | hx) | hx
-    · cases b <;> simp [hop] at hx; simp [hx, Anchor]
-    · exact ha x hx
-    · cases a <;> simp [hop] at hx; simp [hx, Anchor]
-  refine h.four_span P ?_ ?_ ?_ ?_ add smul q
-  · exact m [] (.nil M) (by simp)
-  · simpa using m [S.b] S.wb (by simp [Anchor])
-  · simpa [h.val_i] using m [S.i] S.wi (by simp [Anchor])
-  · simpa [h.val_i] using m [S.i, S.b] (S.wi.append S.wb) (by simp [Anchor])
-
-/-- Test against anchors by inner products. -/
-theorem Live.inner_ext
-    (h : S.Live t)
-    (b a : Color)
-    {x y : ℍ} (ht : ∀ w, Walk b w a → (∀ z ∈ w, S.Anchor z) → ⟪x, S.eval t w⟫ = ⟪y, S.eval t w⟫)
-    : x = y := by
-  apply ext_inner_right ℝ
-  refine h.span b a _ ht ?_ ?_
-  · intros; rw [inner_add_right, inner_add_right]; congr 1
-  · intros; rw [real_inner_smul_right, real_inner_smul_right]; congr 1
-
-/-- Test against anchors by traces. -/
-theorem Live.re_mul_ext
-    (h : S.Live t)
-    (b a : Color)
-    {x y : ℍ}
-    (ht : ∀ w, Walk b w a → (∀ z ∈ w, S.Anchor z) → (x * S.eval t w).re = (y * S.eval t w).re)
-    : x = y := by
-  apply star_injective
-  apply h.inner_ext b a
-  intro w hw ha
-  simpa only [real_inner_quat_def', star_star] using ht w hw ha
-
-theorem Live.val_eq
-    (h : S.Live t)
-    (x : α) (q : ℍ)
-    (ht
-      : ∀ w, Walk (src x) w (tgt x) → (∀ z ∈ w, S.Anchor z) → t (x :: w) / 2 = (q * S.eval t w).re)
-    : S.val t x = q := by
-  apply h.re_mul_ext (src x) (tgt x)
-  intro w hw ha
-  rw [← eval_cons, h.eval_re (show Walk (tgt x) (x :: w) (tgt x) by simp [hw]), ht w hw ha]
-
 /-- Four paths from E to M with values 1, b, i and i * b for a live token. -/
 def anchorPath (S : Token α) : Fin 4 → {w : List α // Walk M w E}
   | 0 => ⟨[S.x], S.wx⟩

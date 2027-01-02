@@ -64,11 +64,6 @@ private theorem same_of_slices (hs : P.Sliced s Q) (ht : P.Sliced t R) (e : s.Sa
   · rw [← Sliced.obj hs, e.obj]
     exact Sliced.over ht hs e.symm.over (by rw [(Sliced.ok ht).host]; exact .id _)
 
-public theorem Sliced.congr (hs : P.Sliced s Q) (e : P.Same R) (e' : Q.Same S) :
-    R.Sliced s S :=
-  let ⟨M,i,p⟩ := hs.tight
-  ⟨hs.valid, M, (Same.refl M).tight_congr e i, (Same.refl M).tight_congr e' p⟩
-
 private theorem exists_factorization (h : P.SliceOK s) :
     ∃ Q M : Pack F L, M.Tight P s.i ∧ M.Tight Q s.p ∧ (P.NL → Q.NL ∧ M.NL) := by
   obtain ⟨M,i,m⟩ := h.hi.domain (h.valid.i.tgt.trans h.host) h.valid.mono
@@ -85,23 +80,10 @@ private theorem spec (h : P.SliceOK s) :
   Classical.epsilon_spec (p := fun Q => P.Sliced s Q ∧ (P.NL → Q.NL))
     ⟨Q,⟨h.valid,M,i,p⟩, fun a => (n a).1⟩
 
-public theorem Sliced.whole (P : Pack F L) : P.Sliced P.base.whole P :=
-  ⟨P.base.valid_whole,P,.id P,.id P⟩
-
-public theorem Sliced.host (hs : P.Sliced s Q) : s.host = P.base := hs.sliced.host
-
 public theorem Sliced.tgt (hs : P.Sliced s Q) : Q.tgt = D.shapes.slice P.tgt s := by
   apply D.chart_isom_eq
   rw [← show s.obj = D.η.ob Q.tgt from Sliced.obj hs]
   exact hs.sliced.unique D.chart_law (D.chart_full.slice D.chart_law (Sliced.ok hs).ok)
-
-public theorem Sliced.push (hs : P.Sliced s Q) (a : s.lo ≤ x) (b : x ≤ s.hi) (w : P.Wit x) :
-    Q.Wit (s.push x) :=
-  (Sliced.pull_iff hs (hs.valid.push_le _)).mp (by rwa [hs.valid.pull_push a b])
-
-public theorem Sliced.one : (1 : Pack F L).Sliced 1 1 := by
-  have h := Sliced.whole (1 : Pack F L)
-  rwa [base_one, Slice.whole_one] at h
 
 public theorem Sliced.plus (hs : P.Sliced s Q) (ht : R.Sliced t S) :
     (P + R).Sliced (s ⊞ t) (Q + S) :=
@@ -115,24 +97,10 @@ public theorem Sliced.mul (hs : P.Sliced s Q) (ht : R.Sliced t S) :
   let ⟨_, j, q⟩ := ht.tight
   ⟨hs.valid.mul ht.valid, _, i.mul j, p.mul q⟩
 
-public theorem Sliced.shift [Shifted L] (hs : P.Sliced s Q) (u) :
-    (P.shift u).Sliced s (Q.shift u) :=
-  let ⟨_, i, p⟩ := hs.tight
-  ⟨hs.valid, _, i.shift u, p.shift u⟩
-
 public theorem Sliced.unique {P Q Q' : Pack F L} (hs : P.Sliced s Q) (ht : P.Sliced s Q') :
     Q.Same Q' := same_of_slices hs ht hs.valid.same
 
-public theorem Sliced.same (hs : P.Sliced s Q) (e : s.Same t) : P.Sliced t Q := by
-  have o := Sliced.ok hs
-  have ot : P.SliceOK t := ⟨e.tgt, e.host.symm.trans o.host, e.lo ▸ o.lo, e.hi ▸ o.hi⟩
-  have ht := (spec ot).1
-  exact Sliced.congr ht (.refl _) (same_of_slices ht hs e.symm)
-
 public theorem SliceOK.sliced (h : P.SliceOK s) : P.Sliced s (P.slice s) := (spec h).1
-
-public theorem SliceOK.tgt (h : P.SliceOK s) : (P.slice s).tgt = D.shapes.slice P.tgt s :=
-  (spec h).1.tgt
 
 public theorem SliceOK.nl (h : P.SliceOK s) : P.NL → (P.slice s).NL := (spec h).2
 
@@ -141,8 +109,5 @@ public theorem SliceOK.exists_tight (h : P.SliceOK s) :
   let ⟨Q,M,i,p,n⟩ := exists_factorization h
   let hs : P.Sliced s Q := ⟨h.valid, M, i, p⟩
   ⟨M, i, (Same.refl M).tight_congr (hs.unique (spec h).1) p, fun a => (n a).2⟩
-
-public theorem SliceOK.mul (h : P.SliceOK s) (k : Q.SliceOK t) : (P * Q).SliceOK (s * t) :=
-  ((spec h).1.mul (spec k).1).ok
 
 end OAI.NumberTheory.BSD.RADCOM.Diag.Pack

@@ -182,10 +182,6 @@ theorem basic_iff_tendsto_W : Basic ↔ Tendsto (fun t => W t / exp t) atTop (�
 theorem Basic.tendsto_W (h : Basic) : Tendsto (fun t => W t / exp t) atTop (𝓝 1) :=
   basic_iff_tendsto_W.mp h
 
-theorem Basic.tendsto_add_W (h : Basic) (x : ℝ)
-    : Tendsto (fun t => W (t + x) / exp t) atTop (𝓝 (exp x)) := by
-  simpa only [one_mul] using tendsto_add_exp h.tendsto_W x
-
 theorem Basic.tendsto_add_sum (h : Basic) {x y : ℝ} (hxy : x ≤ y)
     : Tendsto
       (fun t => (∑ p ∈ primesOC (t + x) (t + y), logp p) / exp t)

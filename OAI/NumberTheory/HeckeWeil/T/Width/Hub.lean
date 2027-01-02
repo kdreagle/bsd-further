@@ -34,7 +34,6 @@ lemma cloud_rule (r : ℝ) (s : Finset Plane) : width (s.image (cloud r)) = |r| 
 
 end Width
 
-alias width_le_sum := Width.le_sum
 alias width_cloud := Width.cloud_rule
 alias width_ball := Width.ball_site
 

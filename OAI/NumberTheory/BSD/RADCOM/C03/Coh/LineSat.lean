@@ -18,13 +18,6 @@ open Sheet Arr Ob OAI.NumberTheory.HeckeWeil.AR
 variable {W : Coh} [W.Strict] {A L : W.C.Ob} {X : W.G.Cut} (l : W.Line L)
 include l
 
-theorem host_mul : W.Host (L * A) X ↔ W.Host A X := by
-  constructor
-  · rintro ⟨a, x⟩
-    exact ⟨l.bundle_mul.mp a, by simpa only [l.eta_ob] using x⟩
-  · rintro ⟨a, x⟩
-    exact ⟨l.bundle_mul.mpr a, by simpa only [l.eta_ob] using x⟩
-
 theorem reg (x : W.Reg A X) : W.Reg (L * A) X := by
   simpa only [l.eta, full_one, one_mul] using l.bundle.reg_full.mul x
 
@@ -39,8 +32,5 @@ theorem pre_mul (x : W.Reg A X) : W.pre (L * A) X = L * W.pre A X := by
 
 theorem post_mul (x : W.Reg A X) : W.post (L * A) X = L * W.post A X := by
   rw [Coh.post, Coh.post, l.sat_mul x, l.mul_quot x.sat_le]
-
-theorem visible (x : W.Visible A X) : W.Visible (L * A) X :=
-  ⟨l.host_mul.mpr x.toHost, closure_mono (fun _ h => l.reg h) x.mem_closure⟩
 
 end OAI.NumberTheory.BSD.RADCOM.Coh.Line

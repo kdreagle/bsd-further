@@ -22,10 +22,6 @@ variable [Finite X] [Fintype I]
 /-- GHZ has an identity label at each site of s. -/
 abbrev ghzView (s : Finset E) (X : Type) := View.copies s (id : X → X)
 
-omit [Finite X] in
-lemma ghz_sep {s : Finset E} (hs : s.Nonempty) : (ghzView s X).Separates :=
-  fun _ _ r => hs.elim fun a ha => r a ha
-
 /-- Price of list tagged by all sites in `s`. -/
 def Book.tag (p : Book E K) (s : Finset E) (V : View E X) (T : I → X → K) :=
   p.vval ((ghzView s I).prod V) (Function.uncurry T)

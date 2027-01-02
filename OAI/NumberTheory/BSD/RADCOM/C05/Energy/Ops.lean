@@ -127,9 +127,6 @@ lemma energy_smul (ha : 0 ≤ a) :
 
 end EBase
 
-@[simp] lemma energy_zero : (0 : Deg L ℝ).energy = 0 :=
-  EBase.zero.energy_zero_of_nonpos (by simp)
-
 /-- Convexity bound using just simple flags. -/
 lemma energy_convex_bound {g : Deg L ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hab : a+b=1)
     (h : ∀ x, g.FinReg x → d.FinReg x ∧ e.FinReg x ∧

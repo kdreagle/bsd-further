@@ -68,10 +68,6 @@ theorem nsmul (h : L.Modeled) (n : ℕ) : (n • L).Modeled := good.nsmul_mem h 
 
 theorem zsmul (h : L.Modeled) (n : ℤ) : (n • L).Modeled := good.zsmul_mem h n
 
-theorem sum {ι : Type*} {S : Finset ι} {L : ι → Line X} (h : ∀ i ∈ S, (L i).Modeled)
-    : (∑ i ∈ S, L i).Modeled :=
-  good.sum_mem h
-
 theorem finsum {ι : Type*} {L : ι → Line X} (h : ∀ i, (L i).Modeled) : (∑ᶠ i, L i).Modeled :=
   finsum_induction Modeled zero (fun _ _ => add) h
 

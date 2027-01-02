@@ -30,9 +30,6 @@ include h
 lemma zero (j : ℤ) : M j 0 o = o :=
   (h.iso j 0).injective (by rw [h.add, add_zero])
 
-lemma C_nn : 0 ≤ C := by
-  simpa using dist_nonneg.trans (h.speed 0 1)
-
 omit h in
 /-- Render in the e₀,e₁ (not orthonormal!) coordinates. -/
 def beam (o : X) (M : ℤ → ℝ → X → X) (a b : ℝ) := M 0 a (M 1 b o)

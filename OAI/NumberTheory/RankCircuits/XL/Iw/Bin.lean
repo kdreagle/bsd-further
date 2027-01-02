@@ -24,11 +24,6 @@ lemma addone_pow (f : End ℤ_[p] H) (n : ℕ) (x : H) :
       ∑ k ∈ Finset.range (n+1), n.choose k • (f ^ k) x :=
   OrbitDifference.orbit_eq_sum f x n
 
-lemma addone_sum (f : End ℤ_[p] H) (n : ℕ) (x : H) :
-    ∑ i ∈ Finset.range n, ((f + 1) ^ i) x =
-      ∑ k ∈ Finset.range n, n.choose (k+1) • (f ^ k) x :=
-  OrbitDifference.sum_orbit f x n
-
 lemma addone_sub (f : End ℤ_[p] H) (n : ℕ) (x : H) :
     ((f + 1) ^ n) x - x =
       ∑ k ∈ Finset.range n, n.choose (k+1) • (f ^ (k+1)) x := by

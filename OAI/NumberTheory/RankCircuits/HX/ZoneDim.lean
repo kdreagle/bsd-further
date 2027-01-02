@@ -87,11 +87,6 @@ theorem dim_image_of_inj {f : kx.Arr A B}
     mem_bot.mpr (h (mem_ker.mp hx).1 (mem_ker.mp hx).2))
   simpa [g] using dim_ker_add_image U f
 
-theorem dim_eq_of_image (V : C.Zone B) (f : kx.Arr A B)
-    (he : U.image f = V)
-    (hinj : ∀ ⦃x : C.Pin ⊤ A⦄, x ∈ₕ U → C.act f x = 0 → x = 0) :
-    U.dim = V.dim := by rw [← he, dim_image_of_inj hinj]
-
 @[simp] theorem exists_mem (U : C.Zone A) : ∃ x : C.Pin s A, x ∈ₕ U := ⟨0,U.zero_mem⟩
 
 @[simp] theorem prod_image_fst (U : C.Zone A) (V : C.Zone B) :

@@ -23,13 +23,6 @@ open OAI.NumberTheory.HeckeWeil.AR Set Filter MeasureTheory
 
 variable {X : Type*} [Flags X] {x y : X}
 
-theorem Simple.finite_score
-    (hx : Simple x) {D : Set X} {μ : Measure (X → ℝ)} {c : ℝ} (h : ScoreLaw D μ c) (xm : x ∈ D)
-    : ∃ S : Finset ℝ, ∀ᵐ ω ∂μ, ω x ∈ S := by
-  obtain ⟨g, hg⟩ := hx.levels
-  refine ⟨(finite_range g.val).toFinset, ?_⟩
-  simpa only [Finite.mem_toFinset] using hg.score_mem h xm
-
 namespace Coalesce
 open Fold
 

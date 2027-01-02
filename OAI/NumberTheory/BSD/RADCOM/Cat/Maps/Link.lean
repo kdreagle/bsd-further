@@ -78,11 +78,6 @@ theorem arr_neg (l m : F.Link) (hf : f :ₒ l.src ⟶ m.src) :
     l.arr m (-f) = -l.arr m f := by
   rwₒ [arr, arr, F.arr_neg, neg_comp, comp_neg]
 
-theorem arr_sub (l m : F.Link) (hf : f :ₒ l.src ⟶ m.src) (hg : g :ₒ l.src ⟶ m.src) :
-    l.arr m (f - g) = l.arr m f - l.arr m g := by
-  change l.arr m (f + -g) = l.arr m f + -l.arr m g
-  rwₒ [arr_add, arr_neg]
-
 @[wt] theorem iso_arr (l m : F.Link) (hf : f :ₒ l.src ⟶ m.src) (i : f.Iso) :
     (l.arr m f).Iso := by
   unfold arr

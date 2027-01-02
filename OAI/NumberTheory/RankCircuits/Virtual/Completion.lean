@@ -52,10 +52,6 @@ lemma cut_univ (F : Frame S) (a : Completion A) : P.cut F univ a = a := by
   refine induction_on a (isClosed_eq (by fun_prop) (by fun_prop)) ?_
   intro a; rw [P.cut_coe .univ, P.act.univ]
 
-lemma cut_empty (F : Frame S) (a : Completion A) : P.cut F ∅ a = 0 := by
-  refine induction_on a (isClosed_eq (by fun_prop) (by fun_prop)) ?_
-  intro a; rw [P.cut_coe .empty, P.act.empty, coe_zero]
-
 lemma cut_add {x b} (h : IsCut U x b) (a) :
     P.cut F (U ∩ half x b) a + P.cut F (U ∩ half (-x) (-b)) a = P.cut F U a := by
   refine induction_on a (isClosed_eq (by fun_prop) (by fun_prop)) ?_

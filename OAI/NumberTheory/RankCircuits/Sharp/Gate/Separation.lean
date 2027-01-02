@@ -93,29 +93,6 @@ lemma Total.trans {I J : Type} [Fintype I] [Fintype J] {X : Trio (Ω → K)}
 
 /-! ## Coarse slope fences -/
 
-/-- Chosen lower bound after orienting a coarse bin. -/
-def shelf (u : Bool) (i : r.coarse.I) :=
-  (if u then -r.coarse.label i else r.coarse.label i) - r.gap
-
-lemma shelf_bound (u : Bool) (i : r.coarse.I) :
-    |shelf u i| ≤ 3*r.radius := by
-  unfold shelf
-  split <;> cash [r.coarse.bound i, r.room,r.radius_big,r.gap_pos,r.gap_le]
-
-lemma orient (a b : ℝ) (i j : r.coarse.I) :
-    ∃ u, (a+b)*(-2*r.gap + r.gap) ≤ a*shelf u i + b*shelf u j := by
-  by_cases h : 0 ≤ a*r.coarse.label i + b*r.coarse.label j
-  · exact ⟨false, by simp only [shelf, Bool.false_eq_true, ↓reduceIte]; cash⟩
-  exact ⟨true, by simp only [shelf, ↓reduceIte]; cash⟩
-
-lemma above_shelf {w : Watch K Ω} {x y : Ω → K} {l : Line} {i : r.coarse.I}
-    (h : w.Box l (r.coarse.label i) (r.coarse.right i) x y) (u v : Bool) :
-    w.Slope ((l.turn u).meet v) (shelf u i) y := by
-  have near := r.coarse.near h
-  cases u
-  · exact near.lo.fork (l.fork_meet v)
-  · exact near.flip.lo.fork ((-l).fork_meet v)
-
 /-- A bin [x, x + gap] gives the exact lower bound x in one orientation
 and -(x + gap) in the other. -/
 def endpointShelf (u : Bool) (i : r.coarse.I) : ℝ :=

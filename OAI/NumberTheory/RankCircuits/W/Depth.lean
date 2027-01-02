@@ -55,16 +55,6 @@ lemma high_ghost {j : ℤ} (hj : q^j*h ≤ log q) :
     exact (ghost_head_le x j).trans h'
   simpa only [Metric.mem_closedBall, dist_zero_left] using Set.ext_iff.mp balls 0
 
-lemma High.add (hx : High h x) (hy : High h y) : High h (x+y) := by
-  obtain ⟨j,hj⟩ := exists_bound p h
-  rw [high_ghost hj] at *
-  rw [map_add]
-  exact (IsUltrametricDist.norm_add_le_max ..).trans (max_le hx hy)
-
-lemma High.mul (hx : High h x) (hy : High g y) : High (h+g) (x*y) := by
-  rw [High, head_mul, map_mul, neg_add, exp_add]
-  exact (norm_mul_le ..).trans (mul_le_mul hx hy (norm_nonneg _) (exp_pos _).le)
-
 lemma High.mono (hx : High h x) (hle : g ≤ h) : High g x :=
   hx.trans (exp_le_exp.mpr (neg_le_neg hle))
 

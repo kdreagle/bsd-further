@@ -64,7 +64,4 @@ variable {s : Scale} {A B C D : Reg s}
 /-- Entropy gate as frame gate. -/
 abbrev Gate.up (g : Gate A B) : (frame s).Gate A B := ⟨g⟩
 
-lemma Gate.up_inter :
-    (Gate.inter A B C D).up = (frame s).shuffle A B C D := rfl
-
 end OAI.NumberTheory.HeckeWeil.Ent

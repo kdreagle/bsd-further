@@ -107,8 +107,5 @@ theorem Catalog.Fork.l_input {C : Catalog.{0, 0} g} (f : C.Fork) : f.input.l = f
 theorem Catalog.Slot.all_key (k : C.Key) (p : C.Key → Prop) : Catalog.Slot.All p (.key k) ↔ p k :=
   .rfl
 
-@[slot_simp]
-theorem Catalog.Slot.all_aux (a : C.Aux) (p : C.Key → Prop) : Catalog.Slot.All p (.aux a) := trivial
-
 -- Check normalization
 end OAI.NumberTheory.EllipticRank.Gems

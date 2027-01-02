@@ -166,29 +166,11 @@ theorem return_mem (g : GL n ℝ) : returnTo g ∈ region := (isRegion.cover g).
 theorem unique {g : GL n ℝ} {γ δ} (hγ : g * zg γ ∈ region) (hδ : g * zg δ ∈ region) : γ = δ :=
   inv_mul_eq_one.mp (isRegion.sep _ hγ (γ⁻¹ * δ) (by simpa [mul_assoc]))
 
-theorem return_of_mem {g : GL n ℝ} {γ} (h : g * zg γ ∈ region) : returnTo g = g * zg γ := by
-  rw [return_eq, unique (return_mem g) h]
-
 @[simp]
 theorem abdet_return (g : GL n ℝ) : abdet (returnTo g) = abdet g := by simp [return_eq, abdet_mul]
 
 theorem return_body {g : GL n ℝ} (h : g ∈ band) : returnTo g ∈ body :=
   ⟨return_mem _, by simpa [band] using h⟩
-
-theorem return_preimage (s : Set (GL n ℝ)) : returnTo ⁻¹' s = ⋃ γ, (· * zg γ) ⁻¹' (s ∩ region) := by
-  ext g
-  rw [Set.mem_iUnion, Set.mem_preimage]
-  constructor
-  · exact fun h => ⟨adjust g, h, return_mem g⟩
-  · rintro ⟨γ, h⟩
-    rw [return_of_mem h.2]
-    exact h.1
-
-theorem measurable_return : Measurable (returnTo (n := n)) := by
-  intro s hs
-  rw [return_preimage]
-  exact MeasurableSet.iUnion fun γ =>
-    (hs.inter isRegion.measurable).preimage (measurable_id.mul_const _)
 
 theorem μ_pos : 0 < μ (Set.univ : Set (GL n ℝ)) := by
   rw [μ_apply, Set.univ_inter]

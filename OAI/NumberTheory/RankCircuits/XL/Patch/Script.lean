@@ -148,14 +148,6 @@ theorem Supported.kill_log
   have support : Supported tr s (play tr f x) := h.mask f (fun _ hz _ => hz)
   exact support.no_cycle (mem_mutedIdeal.mp hg) fixed
 
-/-- Bound nilpotence by a finite orbit container. -/
-theorem Supported.kill
-    {s : Finset (Packet a)} (h : Supported tr s x)
-    (l : List (Script p)) (hl : ∀ f ∈ l, muted a f)
-    (t : Set H) (fin : t.Finite) (ht : t.ncard ≤ l.length) (horb : ∀ f, play tr f x ∈ t)
-    : play tr l.prod x = 0 := by
-  exact h.kill_log l hl t fin ((Nat.log_le_self _ _).trans ht) horb
-
 variable {ι : Type} {D : ι → End ℤ_[p] H}
 
 /-- Only muted fixed points at depth one obstruct joint nilpotence. -/
@@ -185,19 +177,6 @@ theorem play_kill_log
   intro y hy cold f hf fixed
   obtain ⟨s, support⟩ := hs y hy cold
   exact support.no_cycle hf fixed
-
-/-- Joint spectral nilpotence cost at most C per layer. -/
-theorem play_kill
-    {C : ℕ}
-    (fin : Finite (M ⊓ chill D 1 : Submodule ℤ_[p] H))
-    (num : Nat.card (M ⊓ chill D 1 : Submodule ℤ_[p] H) ≤ C) (hD : Holds D M) (ht : Holds tr M)
-    (hc : ∀ i g, Commute (D i) (tr g)) (hs : ∀ x ∈ M, ∃ s, Supported (a := a) tr s x)
-    (d : ℕ)
-    (hx : x ∈ M) (hk : Cool D d x)
-    (l : List (Script p)) (len : C * d ≤ l.length) (hl : ∀ f ∈ l, muted a f)
-    : play tr l.prod x = 0 := by
-  exact play_kill_log fin num hD ht hc (fun y hy _ => hs y hy) d hx hk l
-    ((Nat.mul_le_mul_right d (Nat.log_le_self p.val C)).trans len) hl
 
 end
 end OAI.NumberTheory.RankCircuits.XL.Patch

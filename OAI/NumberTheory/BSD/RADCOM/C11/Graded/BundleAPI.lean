@@ -125,20 +125,6 @@ theorem over_desc (hh : h.Valid) {x y : ι → C.Arr}
   rw [Stack.desc, Stack.desc, hb.base, hb.gr]
   exact hb.total.over_sumAll hh fun i => (he i).comp (hb.pr i)
 
-theorem over_of_inc (hh : h.Valid)
-    (hx : x :ₒ a.total ⟶ h.base) (hy : y :ₒ b.total ⟶ h.gr)
-    (he : ∀ i, (f i).Over h (x ⊚ a.inc i) (y ⊚ b.inc i)) :
-    g.Over h x y := by
-  have k := hb.over_desc hh he
-  rwa [a.desc_comp_inc hx, b.desc_comp_inc hy] at k
-
-theorem over_of_pr (hh : h.Valid)
-    (hx : x :ₒ h.base ⟶ a.total) (hy : y :ₒ h.gr ⟶ b.total)
-    (he : ∀ i, h.Over (f i) (a.pr i ⊚ x) (b.pr i ⊚ y)) :
-    h.Over g x y := by
-  have k := hb.over_lift hh he
-  rwa [a.lift_pr_comp hx, b.lift_pr_comp hy] at k
-
 theorem over_diag {a' b' : C.Stack ι} {f' : ι → C.Fil γ}
     (hb' : Bundle f' h a' b') {x y : ι → C.Arr}
     (he : ∀ i, (f i).Over (f' i) (x i) (y i)) :

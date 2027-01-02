@@ -145,8 +145,6 @@ lemma cross_symm (x y : E.Match g) : E.cross x y = E.cross y x := by
 
 @[simp] lemma cross_ne (x y : E.Match g) : E.cross x y ≠ 0 := by simp [cross]
 
-@[simp] lemma cross_zero (x : E.Match g) : E.cross x 0 = 1 := by simp [cross]
-
 lemma cross_period (x : E.Match g) {l} (hl : E.point l = 0) :
     E.cross x l = g (phase (E.first l) (E.first x)) / phase (E.second l) (E.second x) := by
   rw [cross,E.ratio_period hl]
